@@ -10,6 +10,21 @@
 <link rel="preload" href="google-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css?v=20261220d">
 <title>Connect Well Nepal | Visits, clinicians and health resources</title>
+
+<style>
+.emergency-strip{background:#fff6f7;border-bottom:1px solid #f1d9de;color:#6b2033;font-size:14px}
+.emergency-strip .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-block:7px}
+.emergency-strip a{color:#7d1832;font-weight:700;display:inline-flex;align-items:center;min-height:35px}
+.emergency-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.emergency-links>a{grid-template-columns:1fr auto;min-height:70px}
+.emergency-links b{font-size:24px;letter-spacing:-.02em}
+.emergency-sources{color:var(--muted);max-width:74ch;font-size:14px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.footer-brand img{display:block;width:38px;height:38px;padding:4px;background:#fff;border-radius:7px}
+.footer-links{display:flex;align-items:flex-start;flex-direction:column;gap:5px;font-size:14px;overflow-wrap:anywhere}
+.footer-base{border-top:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding-block:13px;font-size:13px;color:#e9eef8}
+@media(max-width:520px){.emergency-links{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <!-- Navigation icon shapes follow the original Flutter Material icons. -->
@@ -25,8 +40,9 @@
 <header class="site-header"><div class="wrap header-inner">
 <a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-mark.webp" alt="" width="36" height="36"></a>
 <nav class="primary-nav" aria-label="Main navigation"><a href="#features">Platform</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
-<nav class="account-nav" aria-label="Account access"><a class="button outline" href="#account-availability">Log in</a><a class="button solid" href="#account-availability">Sign up</a></nav>
+<nav class="account-nav" aria-label="Account access"><a class="button outline" href="#account-availability">Log in</a><a class="button solid" href="#account-availability">Request access</a></nav>
 </div></header>
+<div class="emergency-strip"><div class="wrap"><strong>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
 <main id="main">
 <section class="intro"><div class="wrap hero">
 <div class="hero-copy">
@@ -76,9 +92,9 @@
 </div></div></section>
 
 <section class="wrap section access" id="care-teams" aria-labelledby="access-title">
-<div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Public signup and login aren’t open yet. You can use the checklist and library without an account.</p></div>
+<div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Anyone can request access by email. Public accounts and appointments aren’t available yet. The checklist and library are open to everyone.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now. Patient accounts are being tested for booking and keeping track of visits.</p><a href="#checklist">Try the visit checklist <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now. Patient accounts are being tested for booking and keeping track of visits.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><p>Please don’t send health information by email.</p></article>
 <article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>The first private test is for individual providers to set availability and manage requests. Hospitals and care teams can already contact us about partnering with a school or college. Organization accounts aren’t open yet.</p><a href="#partnerships">Explore partnerships <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
 </div>
 </section>
@@ -92,7 +108,26 @@
 <div class="actions" style="margin-top:20px"><a class="button solid" href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20partnership">Email us about a partnership <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></div>
 <p style="margin-top:8px">Please don’t include student names or health information in your email.</p>
 </div></section>
+
+<section class="wrap section" id="emergency" aria-labelledby="emergency-title">
+<div class="section-heading"><div><p class="context">Urgent help</p><h2 id="emergency-title">Emergency numbers in Nepal</h2></div><p>For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.</p></div>
+<div class="library-links emergency-links">
+<a href="tel:102"><span><strong>Ambulance</strong><small>Emergency medical transport</small></span><b>102</b></a>
+<a href="tel:100"><span><strong>Nepal Police</strong><small>Immediate police assistance</small></span><b>100</b></a>
+<a href="tel:101"><span><strong>Fire brigade</strong><small>Fire and rescue</small></span><b>101</b></a>
+<a href="tel:1166"><span><strong>Suicide prevention helpline</strong><small>Mental Hospital, Lagankhel</small></span><b>1166</b></a>
+</div>
+<p class="emergency-sources">Sources: <a href="https://heoc.mohp.gov.np/information-portal/ambulance-nepal">Health Emergency Operation Center</a>, <a href="https://ilars.gov.np/contact">Government of Nepal police emergency contact</a>, <a href="https://kathmandu.gov.np/en/contact">Kathmandu Metropolitan City</a>, and <a href="https://mhl.gov.np/">Mental Hospital, Lagankhel</a>. If an ambulance short code doesn’t connect, contact your nearest hospital or local ambulance provider directly.</p>
+</section>
 </main>
-<footer class="site-footer"><div class="wrap footer-inner"><strong>Connect Well Nepal</strong><p>This site is not for medical emergencies.</p><a href="#top">Back to top ↑</a></div></footer>
+
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<a href="#top" class="footer-brand"><img src="connectwell-mark.webp" width="38" height="38" alt="">Connect Well Nepal</a>
+<div class="footer-links"><strong>Contact</strong><a href="mailto:connectwellnepal@gmail.com">connectwellnepal@gmail.com</a><a href="#partnerships">School and healthcare partnerships</a></div>
+<div class="footer-links"><strong>Need urgent help?</strong><a href="#emergency">Emergency numbers in Nepal</a><span>Connect Well Nepal isn’t an emergency service.</span></div>
+</div>
+<div class="wrap footer-base"><p>© 2026 Connect Well Nepal.</p><a href="#top">Back to top ↑</a></div>
+</footer>
 <script src="homepage-checklist.js" defer></script>
 </body></html>
