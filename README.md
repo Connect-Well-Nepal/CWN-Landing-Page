@@ -268,3 +268,15 @@ For customization requests or technical support:
 ---
 
 *Made with modern web technologies to deliver exceptional user experiences across all devices and browsers.*
+
+### Direct inquiry form (staged integration)
+
+The form remains hidden and the working contact email stays visible until an exact
+HTTPS `/v1/contact` endpoint is configured in both the homepage
+`cwn-contact-endpoint` meta tag and the allowlist in `contact-form.mjs`.
+Use only the verified Connect Well Nepal contact Worker. The Worker must allow
+the exact homepage origin. Test with fictional contact details and confirm staff
+can read the saved inquiry before public rollout. The homepage does not send an email
+or claim it did, and keeps entered values if the request fails.
+
+Run local checks: `node --test contact-form.test.mjs`.

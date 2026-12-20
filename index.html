@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a2f5a">
+<meta name="cwn-contact-endpoint" content="">
 <meta name="description" content="Connect Well Nepal is building an online-first care platform for students and families, starting with mental health and connecting schools and colleges with local care teams. Explore free health resources or get in touch about a partnership.">
 <link rel="canonical" href="https://www.connectwellnepal.org/">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -122,7 +123,7 @@
 .connect-copy p+p{margin-top:12px}
 .contact-direct{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-weight:650;overflow-wrap:anywhere}
 .connect-form{padding:clamp(17px,3vw,27px);border:1px solid var(--line);background:#fff;border-radius:13px;display:grid;gap:12px}
-.connect-form[hidden],.contact-feedback[hidden]{display:none}
+.connect-form[hidden],.contact-next[hidden],.contact-feedback[hidden]{display:none}.connect-form fieldset{min-width:0;border:0;padding:0;margin:0;display:grid;gap:12px}.connect-form h3{font-size:22px}.connect-form button:disabled{cursor:wait;opacity:.65}.connect-form .contact-feedback[data-state="error"]{color:#88283c}.connect-form .contact-feedback[data-state="success"]{color:#1b5d42}
 .connect-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .connect-form label{display:grid;gap:4px;font-weight:650;color:var(--navy)}
 .connect-form input,.connect-form select{width:100%;min-height:44px;border:1px solid #9eacc2;border-radius:7px;background:#fff;font:inherit;color:var(--ink);padding:7px 9px}
@@ -230,7 +231,23 @@
 
 <section class="connect-band" id="connect" aria-labelledby="connect-title"><div class="wrap section connect-inner">
 <div class="connect-copy"><p class="context">Get in touch</p><h2 id="connect-title">Connect with us</h2><p>Tell us whether you’re exploring access, joining as a clinician, or representing a school, college, hospital, or clinic.</p><p>Please don’t include medical information or student records. For an urgent concern, <a href="#emergency">find emergency help</a>.</p><a class="contact-direct" href="mailto:connectwellnepal@gmail.com"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg> connectwellnepal@gmail.com</a></div>
-<aside class="contact-next" aria-label="What to include"><h3>What to include</h3><ul><li><strong>Students and families:</strong> Tell us if you’re asking about access or resources.</li><li><strong>Schools and care teams:</strong> Share your organization’s name, location, and what you want to set up.</li></ul><p>For now, the address on this page is the way to reach the team. There is no online submission yet.</p></aside>
+<form id="connect-form" class="connect-form" hidden aria-labelledby="connect-form-title" aria-describedby="connect-form-note">
+<h3 id="connect-form-title">Send an inquiry</h3>
+<p id="connect-form-note">We’ll use your name and email to respond. Please don’t submit this form for medical advice or emergency help.</p>
+<fieldset disabled>
+<div class="connect-names">
+<label for="connect-first">First name<input id="connect-first" name="first" autocomplete="given-name" maxlength="80" required></label>
+<label for="connect-last">Last name<input id="connect-last" name="last" autocomplete="family-name" maxlength="80" required></label>
+</div>
+<label for="connect-email">Email<input id="connect-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label for="connect-role">What best describes you?
+<select id="connect-role" name="role" required><option value="" selected disabled>Select one</option><option>Student or patient</option><option>Parent or caregiver</option><option>School or college representative</option><option>Clinician or care provider</option><option>Hospital or clinic representative</option><option>Other</option></select>
+</label>
+<button class="button solid" type="submit">Send inquiry</button>
+</fieldset>
+<p id="connect-feedback" class="contact-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<aside id="connect-fallback" class="contact-next" aria-label="What to include"><h3>What to include</h3><ul><li><strong>Students and families:</strong> Tell us if you’re asking about access or resources.</li><li><strong>Schools and care teams:</strong> Share your organization’s name, location, and what you want to set up.</li></ul><p>For now, the address on this page is the way to reach the team. There is no online submission yet.</p></aside>
 </div></section>
 <section class="wrap section" id="emergency" aria-labelledby="emergency-title">
 <div class="section-heading"><div><p class="context">Urgent help</p><h2 id="emergency-title">Emergency numbers in Nepal</h2></div><p>For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.</p></div>
@@ -261,4 +278,5 @@
   if (!preference.matches) film.play().catch(() => { /* The play control remains available. */ });
 })();
 </script>
+<script src="contact-form.mjs" type="module"></script>
 </body></html>
