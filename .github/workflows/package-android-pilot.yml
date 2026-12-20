@@ -1,0 +1,36 @@
+name: Package the ConnectWell Android pilot
+on:
+  push:
+    branches: [pilot/android-package]
+    paths: ['.github/workflows/package-android-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+      - name: Build same pilot as web
+        run: |
+          set -euo pipefail
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          git clone --depth 1 --branch 3.38.5 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = f6ff1529fd6d8af5f706051d9251ac9231c83407
+          git init "$RUNNER_TEMP/app"
+          git -C "$RUNNER_TEMP/app" fetch --depth 1 https://github.com/Connect-Well-Nepal/connect-well-nepal.git 976d393bdc292e8a5a15bdd54bcf7f0c9e5936e6
+          git -C "$RUNNER_TEMP/app" checkout --detach FETCH_HEAD
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          cd "$RUNNER_TEMP/app"
+          flutter pub get --enforce-lockfile
+          flutter test --no-pub --dart-define=CWN_DEMO=true --reporter expanded test/demo_flow_test.dart
+          flutter build apk --debug --no-pub --dart-define=CWN_DEMO=true --target-platform android-arm64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: connectwell-android-pilot
+          path: ${{ runner.temp }}/app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
