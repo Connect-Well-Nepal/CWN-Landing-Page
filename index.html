@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a2f5a">
-<meta name="description" content="Connect Well Nepal is building an online-first care platform for students, families, and patients in Nepal, with partnerships for schools, colleges, hospitals, and care teams. The free checklist and health library are available now.">
+<meta name="description" content="Connect Well Nepal is building an online-first care platform for students and families, starting with mental health and connecting schools and colleges with local care teams. Explore free health resources or get in touch about a partnership.">
 <link rel="canonical" href="https://www.connectwellnepal.org/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="google-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="home.css?v=20261220d">
-<title>Connect Well Nepal | Visits, clinicians and health resources</title>
+<title>Connect Well Nepal | Online care for students and families</title>
 
 <style>
 .emergency-strip{background:#fff6f7;border-bottom:1px solid #f1d9de;color:#6b2033;font-size:14px}
@@ -24,6 +24,30 @@
 .footer-links{display:flex;align-items:flex-start;flex-direction:column;gap:5px;font-size:14px;overflow-wrap:anywhere}
 .footer-base{border-top:1px solid #ffffff38;display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;padding-block:13px;font-size:13px;color:#e9eef8}
 @media(max-width:520px){.emergency-links{grid-template-columns:1fr}}
+
+.hero{grid-template-columns:1.28fr minmax(310px,.9fr)}
+.hero h1{max-width:16ch}
+.hero .lede{max-width:51ch}
+.hero .today-note{margin:16px 0 0;max-width:53ch;color:var(--muted)}
+.pathways{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 21px;box-shadow:0 12px 30px #172d5010;min-width:0}
+.pathways h2{font-size:22px;letter-spacing:-.025em;margin-bottom:10px}
+.pathways a{display:grid;grid-template-columns:40px minmax(0,1fr) 19px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.pathways a:last-child{border:0;padding-bottom:4px}
+.pathways a:hover strong{text-decoration:underline}
+.pathways a small{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:3px}
+.pathways .feature-icon{width:40px;height:40px;margin:0}
+.pathways a>svg,.wellbeing-card a svg{width:18px;height:18px}
+.care-steps{list-style:none;margin:0;padding:0}
+.care-steps li{border-top:2px solid var(--navy);background:#f7f9fd;padding:20px;border-radius:0 0 10px 10px}
+.step-num{display:block;color:var(--crimson);font-size:14px;font-weight:700;margin-bottom:10px}
+.care-steps li p{margin-top:8px;color:var(--muted)}
+.wellbeing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.wellbeing-card{padding:24px;background:white;border:1px solid var(--line);border-radius:14px}
+.wellbeing-card h3{font-size:25px;letter-spacing:-.024em}
+.wellbeing-card p:not(.status){color:var(--muted);margin-top:10px}
+.wellbeing-card a{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:650}
+.resource-title{font-size:20px;margin:27px 0 12px}
+@media(max-width:730px){.hero,.wellbeing-grid{grid-template-columns:1fr}.primary-nav{gap:8px 20px;flex-wrap:wrap;padding-block:8px}.hero .actions .button{min-height:44px}.pathways{padding:18px}.care-steps{gap:14px}}
 </style>
 </head>
 <body id="top">
@@ -39,18 +63,40 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-mark.webp" alt="" width="36" height="36"></a>
-<nav class="primary-nav" aria-label="Main navigation"><a href="#features">Platform</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
-<nav class="account-nav" aria-label="Account access"><a class="button outline" href="#account-availability">Log in</a><a class="button solid" href="#account-availability">Request access</a></nav>
+<nav class="primary-nav" aria-label="Main navigation"><a href="#features">How care works</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
+<nav class="account-nav" aria-label="Account access"><a class="button solid" href="#account-availability">Request access</a></nav>
 </div></header>
 <div class="emergency-strip"><div class="wrap"><strong>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
 <main id="main">
-<section class="intro"><div class="wrap hero">
+<section class="intro" aria-labelledby="hero-title"><div class="wrap hero">
 <div class="hero-copy">
-<p class="context">Telehealth for Nepal</p>
-<h1>Start with online care</h1>
-<p class="lede">Connect Well Nepal is building a way for students, families, and other patients to start with a clinician online. Schools and colleges can partner with hospitals and care teams to help students access support, starting with mental health. A clinician can recommend an in-person visit when needed.</p>
-<p class="today-note"><strong>Available now:</strong> the free visit checklist and health library.</p>\n<div class="actions"><a class="button solid" href="#checklist">Use the visit checklist <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><a class="button text" href="#library">Browse health resources</a></div>
+<p class="context">Mental health and everyday care in Nepal</p>
+<h1 id="hero-title">A place to start when you need care</h1>
+<p class="lede">We’re building Connect Well Nepal so students and families can start with mental-health support and everyday health concerns online. When someone needs an exam or more care, a clinician can guide them to a local clinic or hospital.</p>
+<div class="actions"><a class="button solid" href="#library">Explore health resources <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><a class="button outline" href="#partnerships">Partner with us</a></div>
+<p class="today-note"><strong>Open now:</strong> Free resources, access requests, and partnership inquiries. Public accounts and appointments aren’t open yet.</p>
 </div>
+<aside class="pathways" aria-labelledby="pathways-title">
+<h2 id="pathways-title">Find your starting point</h2>
+<a href="#library"><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><span><strong>Students and families</strong><small>Browse resources and see what’s planned for the app.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="#partnerships"><span class="feature-icon"><svg aria-hidden="true"><use href="#visits-icon"/></svg></span><span><strong>Schools and colleges</strong><small>Plan a student support partnership with a local care team.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="#care-teams"><span class="feature-icon"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg></span><span><strong>Clinicians and hospitals</strong><small>Get in touch about providing online care.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+</aside>
+</div></section>
+
+<section class="wrap section" id="features" aria-labelledby="features-title">
+<div class="section-heading"><div><p class="context">The care pathway</p><h2 id="features-title">Start online. Continue in person when needed.</h2></div><p>Here’s how care is designed to work once public accounts and appointments open.</p></div>
+<ol class="feature-grid care-steps">
+<li><span class="step-num" aria-hidden="true">01</span><h3>Find the right care</h3><p>Students and other patients will be able to find a verified clinician and request an appointment for a non-emergency concern.</p></li>
+<li><span class="step-num" aria-hidden="true">02</span><h3>Talk with a clinician online</h3><p>Once the care team confirms a visit, patients will be able to talk with their clinician through in-app chat.</p></li>
+<li><span class="step-num" aria-hidden="true">03</span><h3>Get help close to home</h3><p>If an examination or further care is needed, the clinician can recommend an in-person visit with a local clinic or hospital.</p></li>
+</ol>
+</section>
+
+<section class="library-band" id="library" aria-labelledby="library-title"><div class="wrap section">
+<div class="section-heading"><div><p class="context">Wellbeing and self-care</p><h2 id="library-title">Support between appointments</h2></div><p>Explore health resources today. No account is needed.</p></div>
+<div class="wellbeing-grid">
+<article class="wellbeing-card"><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><p class="status">Planned for the app</p><h3>Mental-health resources and guided practices</h3><p>We’re planning practical guides for students and families, plus short breathing and grounding exercises people can try in the app. These tools will support, not replace, professional care.</p><a href="#health-links">Browse public health resources now <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
 <section class="app-panel" id="checklist" aria-labelledby="checklist-title">
 <div class="app-top"><svg aria-hidden="true"><use href="#visits-icon"/></svg><strong>Visit checklist</strong><span>Available now</span></div>
 <div class="app-content">
@@ -65,26 +111,9 @@
 </form>
 <p class="check-note" id="storage-note">No account or health details required.</p>
 </div>
-<nav class="app-tabs" aria-label="Explore the app">
-<a href="#visits"><svg aria-hidden="true"><use href="#visits-icon"/></svg>Visits</a>
-<a href="#care-teams"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg>Clinicians</a>
-<a href="#library"><svg aria-hidden="true"><use href="#library-icon"/></svg>Library</a>
-<a href="#account-availability"><svg aria-hidden="true"><use href="#profile-icon"/></svg>Profile</a>
-</nav>
 </section>
-</div></section>
-
-<section class="wrap section" id="features" aria-labelledby="features-title">
-<div class="section-heading"><div><p class="context">The platform</p><h2 id="features-title">How online-first care will work</h2></div><p>The checklist and library are open now. Account access, booking, and chat are being prepared for private testing. Video and in-person referral tools will follow.</p></div>
-<div class="feature-grid">
-<article id="visits"><span class="feature-icon"><svg aria-hidden="true"><use href="#visits-icon"/></svg></span><p class="status">Private testing</p><h3>Find a clinician and request a visit</h3><p>Students and other patients will be able to find a clinician, request a time, and see when the care team confirms the appointment.</p></article>
-<article><span class="feature-icon"><svg aria-hidden="true"><use href="#video-icon"/></svg></span><p class="status">Planned</p><h3>Continue in person when needed</h3><p>After an online consultation, the clinician decides whether an examination or further care requires an in-person visit. Video isn’t part of the first release.</p></article>
-<article><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><p class="status open">Available now</p><h3>Prepare and find health information</h3><p>Use the checklist above and browse the library without creating an account. Caregivers can use both to help someone prepare.</p></article>
 </div>
-</section>
-
-<section class="library-band" id="library" aria-labelledby="library-title"><div class="wrap section">
-<div class="section-heading"><div><p class="context">Health library</p><h2 id="library-title">Health resources for Nepal</h2></div><p>Explore public health information from these organizations. Links open their official websites.</p></div>
+<h3 id="health-links" class="resource-title">Public health information</h3>
 <div class="library-links">
 <a href="https://www.who.int/nepal"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>WHO Nepal</strong><small>Public health updates and country resources</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
 <a href="https://mohp.gov.np/"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>Ministry of Health and Population</strong><small>Government health information and notices</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
@@ -94,15 +123,15 @@
 <section class="wrap section access" id="care-teams" aria-labelledby="access-title">
 <div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Anyone can request access by email. Public accounts and appointments aren’t available yet. The checklist and library are open to everyone.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now. Patient accounts are being tested for booking and keeping track of visits.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><p>Please don’t send health information by email.</p></article>
-<article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>The first private test is for individual providers to set availability and manage requests. Hospitals and care teams can already contact us about partnering with a school or college. Organization accounts aren’t open yet.</p><a href="#partnerships">Explore partnerships <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now, or email us if you’re interested in joining when accounts open.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><p>Please don’t send health information by email.</p></article>
+<article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>We’re preparing tools for verified clinicians to set availability and manage visit requests. Hospitals and care teams can contact us now about working with a school or college.</p><a href="#partnerships">Explore partnerships <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
 </div>
 </section>
 
 <section class="library-band" id="partnerships" aria-labelledby="partnerships-title"><div class="wrap section">
-<div class="section-heading"><div><p class="context">Partnership inquiries open</p><h2 id="partnerships-title">Help students get care through their school</h2></div><p>We welcome schools, colleges, hospitals, and clinic teams in Nepal that want to plan an online care partnership.</p></div>
+<div class="section-heading"><div><p class="context">Partnership inquiries open</p><h2 id="partnerships-title">Connect students with local care teams</h2></div><p>We welcome schools, colleges, hospitals, and clinic teams in Nepal that want to plan an online care partnership.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg aria-hidden="true"><use href="#library-icon"/></svg><h3>Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Plan how invitations, student privacy, and parent or guardian consent will work before students join.</p></article>
+<article><div class="role-title"><svg aria-hidden="true"><use href="#library-icon"/></svg><h3>Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Agree on how students are invited, how their privacy is protected, and when parent or guardian consent is needed.</p></article>
 <article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Hospitals and care teams</h3></div><p>Work with education partners so verified clinicians can provide online support and guide students to in-person care when appropriate.</p></article>
 </div>
 <div class="actions" style="margin-top:20px"><a class="button solid" href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20partnership">Email us about a partnership <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></div>
