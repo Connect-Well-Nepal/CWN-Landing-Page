@@ -98,6 +98,40 @@
 .homepage-faq details p{max-width:72ch;color:var(--muted);padding:0 2px 16px}
 @media(max-width:890px){.audience-wrap .pathways{grid-template-columns:1fr;gap:9px}}
 @media(max-width:730px){.hero{grid-template-columns:1fr;gap:20px}.hero .today-note{margin-top:12px}.story-screen{border-radius:12px}.primary-nav{gap:8px 16px}}
+
+.numbers-band{margin-top:clamp(32px,5vw,65px);background:var(--navy);color:#fff}
+.numbers-band h2,.numbers-band .section-heading>p{color:#fff}
+.numbers-band .context{color:#bcd0f4}
+.numbers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.numbers-grid article{padding:19px;border:1px solid #8296b580;border-radius:12px;background:#ffffff09}
+.numbers-grid strong{display:block;font-size:clamp(37px,5vw,65px);line-height:1;letter-spacing:-.035em}
+.numbers-grid p{margin:9px 0 11px;color:#eef3ff}
+.numbers-grid a{display:inline-flex;align-items:center;gap:5px;color:#e4edff;font-size:13px;flex-wrap:wrap}
+.numbers-grid a svg,.contact-direct svg{width:16px;height:16px}
+.numbers-band :focus-visible{outline-color:#fff}
+.education-uses{margin:11px 0 0;padding-left:20px;color:var(--muted)}
+.education-uses li+li{margin-top:6px}
+.sathi-band{background:#f5f7fd;border-block:1px solid var(--line)}
+.sathi-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:start}
+.sathi-inner h2,.connect-copy h2{font-size:clamp(29px,3.5vw,44px);letter-spacing:-.036em;margin-bottom:11px}
+.sathi-inner p:not(.context),.connect-copy p:not(.context){max-width:62ch;color:var(--muted)}
+.sathi-symbol{display:grid;place-items:center;width:60px;height:60px;border-radius:15px;background:#e9effc;color:var(--navy)}
+.sathi-symbol svg{width:33px;height:33px}
+.connect-band{background:#f5f7fd;border-block:1px solid var(--line)}
+.connect-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,70px);align-items:start}
+.connect-copy p+p{margin-top:12px}
+.contact-direct{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-weight:650;overflow-wrap:anywhere}
+.connect-form{padding:clamp(17px,3vw,27px);border:1px solid var(--line);background:#fff;border-radius:13px;display:grid;gap:12px}
+.connect-form[hidden],.contact-feedback[hidden]{display:none}
+.connect-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.connect-form label{display:grid;gap:4px;font-weight:650;color:var(--navy)}
+.connect-form input,.connect-form select{width:100%;min-height:44px;border:1px solid #9eacc2;border-radius:7px;background:#fff;font:inherit;color:var(--ink);padding:7px 9px}
+.connect-form>p{font-size:14px;color:var(--muted)}
+.connect-form button{cursor:pointer;justify-self:start;font-family:inherit}
+.expanded-footer{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));align-items:start;gap:20px;padding-block:27px}
+.footer-about p{margin-top:11px;font-size:14px;color:#e9eef8;max-width:29ch}
+@media(max-width:730px){.numbers-grid,.connect-inner{grid-template-columns:1fr}.expanded-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.expanded-footer,.connect-names{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -105,7 +139,7 @@
 <header class="site-header"><div class="wrap header-inner">
 <a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-mark.webp" alt="" width="36" height="36"></a>
 <nav class="primary-nav" aria-label="Main navigation"><a href="#features">How care works</a><a href="#audiences">Who it’s for</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
-<nav class="account-nav" aria-label="Account access"><a class="button solid" href="#account-availability">Request access</a></nav>
+<nav class="account-nav" aria-label="Contact"><a class="button solid" href="#connect">Connect with us</a></nav>
 </div></header>
 <div class="emergency-strip"><div class="wrap"><strong><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
 <main id="main">
@@ -137,6 +171,13 @@
 </section>
 </div>
 
+<section class="numbers-band" id="why-connectwell" aria-labelledby="numbers-title"><div class="wrap section">
+<div class="section-heading"><div><p class="context">Why Connect Well Nepal</p><h2 id="numbers-title">Why earlier access matters</h2></div><p>These figures come from Nepal’s public health research. They describe community needs, not outcomes from Connect Well Nepal.</p></div>
+<div class="numbers-grid">
+<article><strong>9.9%</strong><p>of adolescents aged 15–19 reported symptoms of anxiety or depression.</p><a href="https://www.unicef.org/nepal/reports/situation-brief-health-nepal">UNICEF Nepal, 2024–25 <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
+<article><strong>5.2%</strong><p>estimated lifetime prevalence of any mental disorder among adolescents aged 13–17.</p><a href="https://elibrary.nhrc.gov.np/handle/20.500.14356/1201">National Mental Health Survey, 2019–20 <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
+<article><strong>7</strong><p>provinces represented in Nepal’s National Mental Health Survey.</p><a href="https://nhrc.gov.np/wp-content/uploads/2020/09/Factsheet-Adolescents.pdf">NHRC adolescent factsheet <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
+</div></div></section>
 <section class="wrap section" id="features" aria-labelledby="features-title">
 <div class="section-heading"><div><p class="context">The care pathway</p><h2 id="features-title">Start online. Continue in person when needed.</h2></div><p>Here’s how care is designed to work once public accounts and appointments open.</p></div>
 <ol class="feature-grid care-steps">
@@ -184,13 +225,17 @@
 <section class="library-band" id="partnerships" aria-labelledby="partnerships-title"><div class="wrap section">
 <div class="section-heading"><div><p class="context">Partnership inquiries open</p><h2 id="partnerships-title">Connect students with local care teams</h2></div><p>We welcome schools, colleges, hospitals, and clinic teams in Nepal that want to plan an online care partnership.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><h3>Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Agree on how students are invited, how their privacy is protected, and when parent or guardian consent is needed.</p></article>
+<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><h3 id="school-resources">Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Agree on how students are invited, how their privacy is protected, and when parent or guardian consent is needed.</p><ul class="education-uses"><li><strong>K–12 schools:</strong> Share age-appropriate resources with families and plan consent before student referrals.</li><li><strong>Colleges:</strong> Give students a clear route from campus support to a local care team.</li></ul></article>
 <article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg><h3>Hospitals and care teams</h3></div><p>Work with education partners so verified clinicians can provide online support and guide students to in-person care when appropriate.</p></article>
 </div>
-<div class="actions" style="margin-top:20px"><a class="button solid" href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20partnership">Email us about a partnership <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+<div class="actions" style="margin-top:20px"><a class="button solid" href="#connect">Talk with us about a partnership <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
 <p style="margin-top:8px">Please don’t include student names or health information in your email.</p>
 </div></section>
 
+<section class="sathi-band" id="sathi" aria-labelledby="sathi-title"><div class="wrap section sathi-inner">
+<div class="sathi-symbol"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c0 5-3 10-8 10 5 0 8 5 8 10 0-5 3-10 8-10-5 0-8-5-8-10ZM4 3v4M2 5h4m14 12v4m-2-2h4"/></svg></div>
+<div><p class="context">Coming soon · AI navigation guide</p><h2 id="sathi-title">ConnectWell Sathi</h2><p>We’re planning a guide to help you find resources, understand how to request a visit, and get around the app. It won’t diagnose conditions, recommend treatment, or replace a clinician.</p></div>
+</div></section>
 <section class="wrap section homepage-faq" id="questions" aria-labelledby="questions-title">
 <div class="section-heading"><div><p class="context">Good to know</p><h2 id="questions-title">Common questions</h2></div><p>What you can use today and how to get involved.</p></div>
 <details><summary>What can I use without signing up?</summary><p>The <a href="#library">public health resources and visit checklist</a> are free to use without an account. You can also <a href="#account-availability">request access</a> by email. Public booking and sign-in aren’t available yet.</p></details>
@@ -198,6 +243,22 @@
 <details><summary>Will online visits replace in-person care?</summary><p>No. The aim is to give people a place to start for non-urgent concerns. A clinician can recommend an in-person visit when needed. For urgent help, <a href="#emergency">use the emergency numbers</a> rather than waiting for an online reply.</p></details>
 </section>
 
+<section class="connect-band" id="connect" aria-labelledby="connect-title"><div class="wrap section connect-inner">
+<div class="connect-copy"><p class="context">Get in touch</p><h2 id="connect-title">Connect with us</h2><p>Tell us whether you’re exploring access, joining as a clinician, or representing a school, college, hospital, or clinic.</p><p>Please don’t include medical information or student records. For an urgent concern, <a href="#emergency">find emergency help</a>.</p><a class="contact-direct" href="mailto:connectwellnepal@gmail.com"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg> connectwellnepal@gmail.com</a></div>
+<form id="connect-form" class="connect-form" method="post" hidden aria-describedby="connect-form-note">
+<div class="connect-names">
+<label for="connect-first">First name <input id="connect-first" name="first" autocomplete="given-name" maxlength="80" required></label>
+<label for="connect-last">Last name <input id="connect-last" name="last" autocomplete="family-name" maxlength="80" required></label>
+</div>
+<label for="connect-email">Email <input id="connect-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label for="connect-role">What best describes you?
+<select id="connect-role" name="role" required><option value="" selected disabled>Select one</option><option>Student or patient</option><option>Parent or caregiver</option><option>School or college representative</option><option>Clinician or care provider</option><option>Hospital or clinic representative</option><option>Other</option></select>
+</label>
+<p id="connect-form-note">This opens a draft in your email app. Nothing is sent until you choose Send there.</p>
+<button class="button solid" type="submit">Open email draft <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<p id="connect-feedback" class="contact-feedback" role="status" hidden>Review and send the draft in your email app. If it didn’t open, use the email address beside the form.</p>
+</form>
+</div></section>
 <section class="wrap section" id="emergency" aria-labelledby="emergency-title">
 <div class="section-heading"><div><p class="context">Urgent help</p><h2 id="emergency-title">Emergency numbers in Nepal</h2></div><p>For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.</p></div>
 <div class="library-links emergency-links">
@@ -211,10 +272,11 @@
 </main>
 
 <footer class="site-footer">
-<div class="wrap footer-inner">
-<a href="#top" class="footer-brand"><img src="connectwell-mark.webp" width="38" height="38" alt="">Connect Well Nepal</a>
-<div class="footer-links"><strong>Contact</strong><a href="mailto:connectwellnepal@gmail.com">connectwellnepal@gmail.com</a><a href="#partnerships">School and healthcare partnerships</a></div>
-<div class="footer-links"><strong>Need urgent help?</strong><a href="#emergency">Emergency numbers in Nepal</a><span>Connect Well Nepal isn’t an emergency service.</span></div>
+<div class="wrap footer-inner expanded-footer">
+<div class="footer-about"><a href="#top" class="footer-brand"><img src="connectwell-mark.webp" width="38" height="38" alt="">Connect Well Nepal</a><p>Helping students and families in Nepal find a clearer place to start with everyday care.</p></div>
+<nav class="footer-links" aria-label="About Connect Well Nepal"><strong>About</strong><a href="#why-connectwell">Why Connect Well Nepal</a><a href="#features">How care works</a><a href="#partnerships">Education and care partnerships</a><a href="#sathi">ConnectWell Sathi · Coming soon</a></nav>
+<nav class="footer-links" aria-label="Resources and help"><strong>Resources</strong><a href="#school-resources">K–12 and college resources</a><a href="#library">Health library</a><a href="#checklist">Visit checklist</a><a href="#questions">Common questions</a></nav>
+<div class="footer-links"><strong>Contact and urgent help</strong><a href="#connect">Connect with us</a><a href="mailto:connectwellnepal@gmail.com">connectwellnepal@gmail.com</a><a href="#emergency">Emergency numbers in Nepal</a><span>Not an emergency service.</span></div>
 </div>
 <div class="wrap footer-base"><p>© 2026 Connect Well Nepal.</p><a href="#top">Back to top ↑</a></div>
 </footer>
@@ -225,6 +287,26 @@
   if (!film || !window.matchMedia) return;
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!preference.matches) film.play().catch(() => { /* The play control remains available. */ });
+})();
+</script>
+<script>
+(() => {
+  const form = document.getElementById('connect-form');
+  if (!form) return;
+  const buttonNote = document.getElementById('connect-feedback');
+  const normalize = value => String(value || '').trim().replace(/\s+/g, ' ');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const submitted = new FormData(form);
+    const name = normalize(submitted.get('first')) + ' ' + normalize(submitted.get('last'));
+    const email = normalize(submitted.get('email'));
+    const role = normalize(submitted.get('role'));
+    const body = ['Hello Connect Well Nepal,', '', 'I’d like to connect with your team.', '', 'Name: ' + name, 'Email: ' + email, 'I’m reaching out as: ' + role].join('\n');
+    buttonNote.hidden = false;
+    window.location.href = 'mailto:connectwellnepal@gmail.com?subject=' + encodeURIComponent('Connect Well Nepal inquiry') + '&body=' + encodeURIComponent(body);
+  });
+  form.hidden = false;
 })();
 </script>
 </body></html>
