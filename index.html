@@ -78,13 +78,33 @@
  .pathways a:hover>svg,.pathways a:focus-visible>svg{transform:translateX(3px)}
 }
 @media(max-width:420px){.pathways a{grid-template-columns:44px minmax(0,1fr) 19px;gap:10px;padding-inline:4px}.pathways .feature-icon{width:44px;height:44px;border-radius:11px}.pathways .feature-icon svg{width:25px;height:25px}}
+
+/* Public care story and audience paths */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4.6vw,70px);padding-block:clamp(34px,5.5vw,78px)}
+.hero h1{max-width:17ch}
+.story-film{margin:0;min-width:0}
+.story-screen{aspect-ratio:704 / 440;background:#142c53;border-radius:18px;overflow:hidden;box-shadow:0 16px 32px #17305a25}
+.story-film video{display:block;inline-size:100%;block-size:100%;background:#142c53}
+.story-film figcaption{font-size:13px;line-height:1.45;margin:10px 2px 0;color:var(--muted)}
+.audience-wrap{padding-top:clamp(24px,4vw,48px)}
+.audience-wrap .pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;padding:0;border:0;box-shadow:none;background:transparent}
+.audience-wrap .pathways h2{grid-column:1/-1;font-size:clamp(22px,2.5vw,30px);margin:0 0 6px}
+.audience-wrap .pathways a{border:1px solid var(--line);padding:14px 12px;border-radius:11px;grid-template-columns:44px minmax(0,1fr) 16px;align-content:center}
+.audience-wrap .pathways .feature-icon{width:44px;height:44px;border-radius:10px}
+.audience-wrap .pathways .feature-icon svg{width:25px;height:25px}
+.homepage-faq details{border-top:1px solid var(--line);padding:0 4px}
+.homepage-faq details:last-child{border-bottom:1px solid var(--line)}
+.homepage-faq summary{cursor:pointer;color:var(--navy);font-weight:700;padding:15px 2px}
+.homepage-faq details p{max-width:72ch;color:var(--muted);padding:0 2px 16px}
+@media(max-width:890px){.audience-wrap .pathways{grid-template-columns:1fr;gap:9px}}
+@media(max-width:730px){.hero{grid-template-columns:1fr;gap:20px}.hero .today-note{margin-top:12px}.story-screen{border-radius:12px}.primary-nav{gap:8px 16px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-mark.webp" alt="" width="36" height="36"></a>
-<nav class="primary-nav" aria-label="Main navigation"><a href="#features">How care works</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
+<nav class="primary-nav" aria-label="Main navigation"><a href="#features">How care works</a><a href="#audiences">Who it’s for</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
 <nav class="account-nav" aria-label="Account access"><a class="button solid" href="#account-availability">Request access</a></nav>
 </div></header>
 <div class="emergency-strip"><div class="wrap"><strong><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
@@ -92,18 +112,30 @@
 <section class="intro" aria-labelledby="hero-title"><div class="wrap hero">
 <div class="hero-copy">
 <p class="context">Mental health and everyday care in Nepal</p>
-<h1 id="hero-title">A place to start when you need care</h1>
-<p class="lede">We’re building Connect Well Nepal so students and families can start with mental-health support and everyday health concerns online. When someone needs an exam or more care, a clinician can guide them to a local clinic or hospital.</p>
+<h1 id="hero-title">A simpler way to start getting care</h1>
+<p class="lede">Connect Well Nepal is building a way for students and families to find mental-health support and talk to a clinician about everyday health concerns without making a trip first. If an in-person visit is needed, a clinician can help them find the next step.</p>
 <div class="actions"><a class="button solid" href="#library">Explore health resources <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="button outline" href="#partnerships">Partner with us</a></div>
 <p class="today-note"><strong>Open now:</strong> Free resources, access requests, and partnership inquiries. Public accounts and appointments aren’t open yet.</p>
 </div>
-<aside class="pathways" aria-labelledby="pathways-title">
+<figure class="story-film">
+<div class="story-screen">
+<video id="care-pathway-video" width="704" height="440" muted playsinline controls preload="metadata" poster="care-pathway.webp" aria-label="Connect Well Nepal care pathway, 12-second silent explainer" aria-describedby="film-description">
+<source src="care-pathway.mp4" type="video/mp4">
+<a href="care-pathway.mp4">Download the short Connect Well Nepal explainer</a>
+</video>
+</div>
+<figcaption id="film-description">A 12-second look at the care pathway we’re building: resources for everyday wellbeing, online support, and local care when needed.</figcaption>
+</figure>
+</div></section>
+
+<div class="wrap audience-wrap" id="audiences">
+<section class="pathways" aria-labelledby="pathways-title">
 <h2 id="pathways-title">Find your starting point</h2>
 <a href="#library"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></span><span><strong>Students and families</strong><small>Browse resources and see what’s planned for the app.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 <a href="#partnerships"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c2 2 4 3 6 3s4-1 6-3v-5m4-2v7"/></svg></span><span><strong>Schools and colleges</strong><small>Plan a student support partnership with a local care team.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 <a href="#care-teams"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg></span><span><strong>Clinicians and hospitals</strong><small>Get in touch about providing online care.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-</aside>
-</div></section>
+</section>
+</div>
 
 <section class="wrap section" id="features" aria-labelledby="features-title">
 <div class="section-heading"><div><p class="context">The care pathway</p><h2 id="features-title">Start online. Continue in person when needed.</h2></div><p>Here’s how care is designed to work once public accounts and appointments open.</p></div>
@@ -159,6 +191,13 @@
 <p style="margin-top:8px">Please don’t include student names or health information in your email.</p>
 </div></section>
 
+<section class="wrap section homepage-faq" id="questions" aria-labelledby="questions-title">
+<div class="section-heading"><div><p class="context">Good to know</p><h2 id="questions-title">Common questions</h2></div><p>What you can use today and how to get involved.</p></div>
+<details><summary>What can I use without signing up?</summary><p>The <a href="#library">public health resources and visit checklist</a> are free to use without an account. You can also <a href="#account-availability">request access</a> by email. Public booking and sign-in aren’t available yet.</p></details>
+<details><summary>How can a school or college get involved?</summary><p>We welcome <a href="#partnerships">partnership inquiries</a> from educators, hospitals, and clinics. A partnership can help students reach a verified care team while protecting privacy and planning for parent or guardian consent where needed.</p></details>
+<details><summary>Will online visits replace in-person care?</summary><p>No. The aim is to give people a place to start for non-urgent concerns. A clinician can recommend an in-person visit when needed. For urgent help, <a href="#emergency">use the emergency numbers</a> rather than waiting for an online reply.</p></details>
+</section>
+
 <section class="wrap section" id="emergency" aria-labelledby="emergency-title">
 <div class="section-heading"><div><p class="context">Urgent help</p><h2 id="emergency-title">Emergency numbers in Nepal</h2></div><p>For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.</p></div>
 <div class="library-links emergency-links">
@@ -180,4 +219,12 @@
 <div class="wrap footer-base"><p>© 2026 Connect Well Nepal.</p><a href="#top">Back to top ↑</a></div>
 </footer>
 <script src="homepage-checklist.js" defer></script>
+<script>
+(() => {
+  const film = document.getElementById('care-pathway-video');
+  if (!film || !window.matchMedia) return;
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!preference.matches) film.play().catch(() => { /* The play control remains available. */ });
+})();
+</script>
 </body></html>
