@@ -44,3 +44,7 @@ h1{font-size:clamp(39px,4.6vw,67px);font-weight:700;letter-spacing:-.046em;max-w
 @media(max-width:900px){.hero{gap:27px}h1{font-size:clamp(38px,5.1vw,50px)}.desktop{display:none}.library-links{grid-template-columns:1fr}}
 @media(max-width:730px){.header-inner{flex-wrap:wrap;gap:0 10px;min-height:68px}.brand img{width:55px;height:65px}.primary-nav{order:3;width:100%;gap:22px;min-height:44px;border-top:1px solid var(--line);overflow:auto}.primary-nav a{font-size:14px}.header-inner .button{padding-inline:11px;min-height:44px;font-size:14px}.hero{grid-template-columns:1fr;gap:28px}.hero-copy .lede{margin:15px 0 16px}.section-heading{grid-template-columns:1fr;gap:8px}.feature-grid,.roles{grid-template-columns:1fr;gap:10px}.footer-inner{align-items:flex-start;flex-direction:column;gap:6px}.footer-inner p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Use the original icon without the stacked wordmark. */
+.header-inner{min-height:64px}.brand{padding:4px}.brand img{width:36px;height:36px}.account-nav .button{min-height:42px}.hero .lede{margin-bottom:12px}.today-note{margin:0 0 18px;color:var(--navy);font-size:14px}.today-note strong{font-weight:700}
+@media(max-width:730px){.header-inner{min-height:54px}.brand img{width:32px;height:32px}.primary-nav{min-height:38px}.account-nav .button{min-height:40px}}
