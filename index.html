@@ -41,7 +41,7 @@
 .care-steps li{border-top:2px solid var(--navy);background:#f7f9fd;padding:20px;border-radius:0 0 10px 10px}
 .step-num{display:block;color:var(--crimson);font-size:14px;font-weight:700;margin-bottom:10px}
 .care-steps li p{margin-top:8px;color:var(--muted)}
-.wellbeing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.wellbeing-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
 .wellbeing-card{padding:24px;background:white;border:1px solid var(--line);border-radius:14px}
 .wellbeing-card h3{font-size:25px;letter-spacing:-.024em}
 .wellbeing-card p:not(.status){color:var(--muted);margin-top:10px}
@@ -153,9 +153,9 @@
 </div>
 <figure class="story-film">
 <div class="story-screen">
-<video id="care-pathway-video" width="800" height="500" muted playsinline controls preload="metadata" poster="care-walkthrough.webp" aria-label="Connect Well Nepal care pathway, 18-second silent walkthrough" aria-describedby="film-description">
-<source src="care-walkthrough.mp4" type="video/mp4">
-<a href="care-walkthrough.mp4">Download the short Connect Well Nepal explainer</a>
+<video id="care-pathway-video" width="800" height="500" muted playsinline controls preload="metadata" poster="care-walkthrough-v2.webp" aria-label="Connect Well Nepal care pathway, 18-second silent walkthrough" aria-describedby="film-description">
+<source src="care-walkthrough-v2.mp4" type="video/mp4">
+<a href="care-walkthrough-v2.mp4">Download the short Connect Well Nepal explainer</a>
 </video>
 </div>
 <figcaption id="film-description">An 18-second illustrated walkthrough: browse resources you can use today, then see how a future online visit and local referral would work.</figcaption>
@@ -188,24 +188,9 @@
 </section>
 
 <section class="library-band" id="library" aria-labelledby="library-title"><div class="wrap section">
-<div class="section-heading"><div><p class="context">Wellbeing and self-care</p><h2 id="library-title">Support between appointments</h2></div><p>Explore health resources today. No account is needed.</p></div>
+<div class="section-heading"><div><p class="context">Wellbeing and self-care</p><h2 id="library-title">Health and wellbeing resources</h2></div><p>Explore health resources today. No account is needed.</p></div>
 <div class="wellbeing-grid">
 <article class="wellbeing-card"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg></span><p class="status">Planned for the app</p><h3>Mental-health resources and guided practices</h3><p>We’re planning practical guides for students and families, plus short breathing and grounding exercises people can try in the app. These tools will support, not replace, professional care.</p><a href="#health-links">Browse public health resources now <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
-<section class="app-panel" id="checklist" aria-labelledby="checklist-title">
-<div class="app-top"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg><strong>Visit checklist</strong><span>Available now</span></div>
-<div class="app-content">
-<h2 id="checklist-title">Ready for your appointment?</h2>
-<p>Check off each step as you go.</p>
-<form id="prep-list">
-<label><input type="checkbox" value="time">Confirm the time and time zone</label>
-<label><input type="checkbox" value="device">Charge your device and check your internet</label>
-<label><input type="checkbox" value="space">Find a quiet, private place</label>
-<label><input type="checkbox" value="questions">Have your questions ready</label>
-<div class="check-foot"><output id="prep-count" aria-live="polite">0 of 4 ready</output><button type="reset">Reset</button></div>
-</form>
-<p class="check-note" id="storage-note">No account or health details required.</p>
-</div>
-</section>
 </div>
 <h3 id="health-links" class="resource-title">Public health information</h3>
 <div class="library-links">
@@ -215,7 +200,7 @@
 </div></div></section>
 
 <section class="wrap section access" id="care-teams" aria-labelledby="access-title">
-<div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Anyone can request access by email. Public accounts and appointments aren’t available yet. The checklist and library are open to everyone.</p></div>
+<div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Anyone can request access by email. Public accounts and appointments aren’t available yet. The health library is open to everyone.</p></div>
 <div class="roles">
 <article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now, or email us if you’re interested in joining when accounts open.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><p>Please don’t send health information by email.</p></article>
 <article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>We’re preparing tools for verified clinicians to set availability and manage visit requests. Hospitals and care teams can contact us now about working with a school or college.</p><a href="#partnerships">Explore partnerships <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
@@ -238,7 +223,7 @@
 </div></section>
 <section class="wrap section homepage-faq" id="questions" aria-labelledby="questions-title">
 <div class="section-heading"><div><p class="context">Good to know</p><h2 id="questions-title">Common questions</h2></div><p>What you can use today and how to get involved.</p></div>
-<details><summary>What can I use without signing up?</summary><p>The <a href="#library">public health resources and visit checklist</a> are free to use without an account. You can also <a href="#account-availability">request access</a> by email. Public booking and sign-in aren’t available yet.</p></details>
+<details><summary>What can I use without signing up?</summary><p>The <a href="#library">public health resources</a> are free to use without an account. You can also <a href="#account-availability">request access</a> by email. Public booking and sign-in aren’t available yet.</p></details>
 <details><summary>How can a school or college get involved?</summary><p>We welcome <a href="#partnerships">partnership inquiries</a> from educators, hospitals, and clinics. A partnership can help students reach a verified care team while protecting privacy and planning for parent or guardian consent where needed.</p></details>
 <details><summary>Will online visits replace in-person care?</summary><p>No. The aim is to give people a place to start for non-urgent concerns. A clinician can recommend an in-person visit when needed. For urgent help, <a href="#emergency">use the emergency numbers</a> rather than waiting for an online reply.</p></details>
 </section>
@@ -275,12 +260,11 @@
 <div class="wrap footer-inner expanded-footer">
 <div class="footer-about"><a href="#top" class="footer-brand"><img src="connectwell-mark.webp" width="38" height="38" alt="">Connect Well Nepal</a><p>Helping students and families in Nepal find a clearer place to start with everyday care.</p></div>
 <nav class="footer-links" aria-label="About Connect Well Nepal"><strong>About</strong><a href="#why-connectwell">Why Connect Well Nepal</a><a href="#features">How care works</a><a href="#partnerships">Education and care partnerships</a><a href="#sathi">ConnectWell Sathi · Coming soon</a></nav>
-<nav class="footer-links" aria-label="Resources and help"><strong>Resources</strong><a href="#school-resources">K–12 and college resources</a><a href="#library">Health library</a><a href="#checklist">Visit checklist</a><a href="#questions">Common questions</a></nav>
+<nav class="footer-links" aria-label="Resources and help"><strong>Resources</strong><a href="#school-resources">K–12 and college resources</a><a href="#library">Health library</a><a href="#questions">Common questions</a></nav>
 <div class="footer-links"><strong>Contact and urgent help</strong><a href="#connect">Connect with us</a><a href="mailto:connectwellnepal@gmail.com">connectwellnepal@gmail.com</a><a href="#emergency">Emergency numbers in Nepal</a><span>Not an emergency service.</span></div>
 </div>
 <div class="wrap footer-base"><p>© 2026 Connect Well Nepal.</p><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="homepage-checklist.js" defer></script>
 <script>
 (() => {
   const film = document.getElementById('care-pathway-video');
