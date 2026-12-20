@@ -48,57 +48,78 @@
 .wellbeing-card a{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:650}
 .resource-title{font-size:20px;margin:27px 0 12px}
 @media(max-width:730px){.hero,.wellbeing-grid{grid-template-columns:1fr}.primary-nav{gap:8px 20px;flex-wrap:wrap;padding-block:8px}.hero .actions .button{min-height:44px}.pathways{padding:18px}.care-steps{gap:14px}}
+
+/* Visible wayfinding icons and restrained, optional motion. */
+.cwn-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pathways a{grid-template-columns:54px minmax(0,1fr) 20px;gap:14px;border-radius:9px;padding:13px 8px}
+.pathways a:last-child{padding-bottom:10px}
+.pathways .feature-icon{width:54px;height:54px;border-radius:14px}
+.pathways .feature-icon svg{width:29px;height:29px}
+.pathways a:nth-of-type(1) .feature-icon{background:#fbe8ee;color:#981835}
+.pathways a:nth-of-type(2) .feature-icon{background:#e6eefc;color:#234579}
+.pathways a:nth-of-type(3) .feature-icon{background:#e1f1e9;color:#165d4b}
+.pathways a:focus-visible,.pathways a:hover{background:#f4f7fc}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.step-top .feature-icon,.step-top .step-num{margin:0}
+.step-top .feature-icon{width:46px;height:46px;border-radius:11px}
+.step-top .step-num{color:var(--navy);padding:3px 8px;border:1px solid var(--line);background:white;border-radius:12px}
+.care-steps li:nth-child(2){border-top-color:var(--crimson)}
+.care-steps li:nth-child(2) .feature-icon,.wellbeing-card .feature-icon{background:#fbe8ee;color:#981835}
+.care-steps li:nth-child(3){border-top-color:#165d4b}
+.care-steps li:nth-child(3) .feature-icon{background:#e1f1e9;color:#165d4b}
+.emergency-strip strong,.emergency-label{display:flex;align-items:center;gap:8px}
+.emergency-strip strong .cwn-icon,.emergency-label .cwn-icon{width:17px;height:17px;color:#981835}
+@keyframes cwn-enter{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-copy{animation:cwn-enter .36s ease-out both}
+ .pathways{animation:cwn-enter .42s ease-out both}
+ .pathways a,.button,.library-links a,.pathways a>svg{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+ .button:active,.pathways a:active{transform:translateY(1px)}
+ .pathways a:hover>svg,.pathways a:focus-visible>svg{transform:translateX(3px)}
+}
+@media(max-width:420px){.pathways a{grid-template-columns:44px minmax(0,1fr) 19px;gap:10px;padding-inline:4px}.pathways .feature-icon{width:44px;height:44px;border-radius:11px}.pathways .feature-icon svg{width:25px;height:25px}}
 </style>
 </head>
 <body id="top">
-<!-- Navigation icon shapes follow the original Flutter Material icons. -->
-<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<symbol id="visits-icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10zm0-12H5V5h14v2zM7 11h5v5H7z"/></symbol>
-<symbol id="library-icon" viewBox="0 0 24 24"><path d="M21 4c-1.1-.35-2.31-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 3.9 1 5v14c0 .25.25.5.5.5l.25-.05c1.35-.65 3.3-1.05 4.75-1.05 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05l.25.05c.25 0 .5-.25.5-.5V5c-.6-.45-1.25-.75-2-1zm0 12.94c-1.1-.35-2.3-.54-3.5-.54-1.7 0-4.15.65-5.5 1.5V7c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v10.94zM3 6c1.06-.35 2.3-.5 3.5-.5 1.2 0 2.45.15 3.5.5v10.9c-1.1-.35-2.3-.5-3.5-.5-1.2 0-2.4.15-3.5.5V6z"/></symbol>
-<symbol id="clinicians-icon" viewBox="0 0 24 24"><path d="M10 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 19c0-2.7 4-4.5 8-4.5.6 0 1.2 0 1.8.13a6.2 6.2 0 0 0-.52 1.96c-.42-.06-.84-.09-1.28-.09-2.87 0-6 1.27-6 2.5h7.53A6 6 0 0 0 12.7 21H2v-2zm15-6a4 4 0 1 0 0 8c.74 0 1.43-.2 2.03-.56l2.26 2.27 1.42-1.42-2.27-2.26A4 4 0 0 0 17 13zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
-<symbol id="profile-icon" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 8c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm-6 4c.64-.82 3.55-2 6-2s5.36 1.18 6 2H6z"/></symbol>
-<symbol id="video-icon" viewBox="0 0 24 24"><path d="M17 10.5V6c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h13c.55 0 1-.45 1-1v-4.5l5 4v-11l-5 4zM4 7h11v10H4V7z"/></symbol>
-<symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 11h10.17l-4.58-4.59L12 5l7 7-7 7-1.41-1.41L15.17 13H5z"/></symbol>
-</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-mark.webp" alt="" width="36" height="36"></a>
 <nav class="primary-nav" aria-label="Main navigation"><a href="#features">How care works</a><a href="#library">Resources</a><a href="#partnerships">Partnerships</a></nav>
 <nav class="account-nav" aria-label="Account access"><a class="button solid" href="#account-availability">Request access</a></nav>
 </div></header>
-<div class="emergency-strip"><div class="wrap"><strong>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
+<div class="emergency-strip"><div class="wrap"><strong><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg>Urgent help in Nepal?</strong><a href="tel:102">Ambulance: 102</a><a href="#emergency">All emergency numbers</a></div></div>
 <main id="main">
 <section class="intro" aria-labelledby="hero-title"><div class="wrap hero">
 <div class="hero-copy">
 <p class="context">Mental health and everyday care in Nepal</p>
 <h1 id="hero-title">A place to start when you need care</h1>
 <p class="lede">We’re building Connect Well Nepal so students and families can start with mental-health support and everyday health concerns online. When someone needs an exam or more care, a clinician can guide them to a local clinic or hospital.</p>
-<div class="actions"><a class="button solid" href="#library">Explore health resources <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><a class="button outline" href="#partnerships">Partner with us</a></div>
+<div class="actions"><a class="button solid" href="#library">Explore health resources <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="button outline" href="#partnerships">Partner with us</a></div>
 <p class="today-note"><strong>Open now:</strong> Free resources, access requests, and partnership inquiries. Public accounts and appointments aren’t open yet.</p>
 </div>
 <aside class="pathways" aria-labelledby="pathways-title">
 <h2 id="pathways-title">Find your starting point</h2>
-<a href="#library"><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><span><strong>Students and families</strong><small>Browse resources and see what’s planned for the app.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
-<a href="#partnerships"><span class="feature-icon"><svg aria-hidden="true"><use href="#visits-icon"/></svg></span><span><strong>Schools and colleges</strong><small>Plan a student support partnership with a local care team.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
-<a href="#care-teams"><span class="feature-icon"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg></span><span><strong>Clinicians and hospitals</strong><small>Get in touch about providing online care.</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="#library"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></span><span><strong>Students and families</strong><small>Browse resources and see what’s planned for the app.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a href="#partnerships"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c2 2 4 3 6 3s4-1 6-3v-5m4-2v7"/></svg></span><span><strong>Schools and colleges</strong><small>Plan a student support partnership with a local care team.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a href="#care-teams"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg></span><span><strong>Clinicians and hospitals</strong><small>Get in touch about providing online care.</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 </aside>
 </div></section>
 
 <section class="wrap section" id="features" aria-labelledby="features-title">
 <div class="section-heading"><div><p class="context">The care pathway</p><h2 id="features-title">Start online. Continue in person when needed.</h2></div><p>Here’s how care is designed to work once public accounts and appointments open.</p></div>
 <ol class="feature-grid care-steps">
-<li><span class="step-num" aria-hidden="true">01</span><h3>Find the right care</h3><p>Students and other patients will be able to find a verified clinician and request an appointment for a non-emergency concern.</p></li>
-<li><span class="step-num" aria-hidden="true">02</span><h3>Talk with a clinician online</h3><p>Once the care team confirms a visit, patients will be able to talk with their clinician through in-app chat.</p></li>
-<li><span class="step-num" aria-hidden="true">03</span><h3>Get help close to home</h3><p>If an examination or further care is needed, the clinician can recommend an in-person visit with a local clinic or hospital.</p></li>
+<li><div class="step-top"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span><span class="step-num" aria-hidden="true">01</span></div><h3>Find the right care</h3><p>Students and other patients will be able to find a verified clinician and request an appointment for a non-emergency concern.</p></li>
+<li><div class="step-top"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5h-2l-4.5 3v-4.3A7.5 7.5 0 0 1 11.5 4h1a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8 11h8m-8 4h5"/></svg></span><span class="step-num" aria-hidden="true">02</span></div><h3>Talk with a clinician online</h3><p>Once the care team confirms a visit, patients will be able to talk with their clinician through in-app chat.</p></li>
+<li><div class="step-top"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg></span><span class="step-num" aria-hidden="true">03</span></div><h3>Get help close to home</h3><p>If an examination or further care is needed, the clinician can recommend an in-person visit with a local clinic or hospital.</p></li>
 </ol>
 </section>
 
 <section class="library-band" id="library" aria-labelledby="library-title"><div class="wrap section">
 <div class="section-heading"><div><p class="context">Wellbeing and self-care</p><h2 id="library-title">Support between appointments</h2></div><p>Explore health resources today. No account is needed.</p></div>
 <div class="wellbeing-grid">
-<article class="wellbeing-card"><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><p class="status">Planned for the app</p><h3>Mental-health resources and guided practices</h3><p>We’re planning practical guides for students and families, plus short breathing and grounding exercises people can try in the app. These tools will support, not replace, professional care.</p><a href="#health-links">Browse public health resources now <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+<article class="wellbeing-card"><span class="feature-icon"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg></span><p class="status">Planned for the app</p><h3>Mental-health resources and guided practices</h3><p>We’re planning practical guides for students and families, plus short breathing and grounding exercises people can try in the app. These tools will support, not replace, professional care.</p><a href="#health-links">Browse public health resources now <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
 <section class="app-panel" id="checklist" aria-labelledby="checklist-title">
-<div class="app-top"><svg aria-hidden="true"><use href="#visits-icon"/></svg><strong>Visit checklist</strong><span>Available now</span></div>
+<div class="app-top"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg><strong>Visit checklist</strong><span>Available now</span></div>
 <div class="app-content">
 <h2 id="checklist-title">Ready for your appointment?</h2>
 <p>Check off each step as you go.</p>
@@ -115,36 +136,36 @@
 </div>
 <h3 id="health-links" class="resource-title">Public health information</h3>
 <div class="library-links">
-<a href="https://www.who.int/nepal"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>WHO Nepal</strong><small>Public health updates and country resources</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
-<a href="https://mohp.gov.np/"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>Ministry of Health and Population</strong><small>Government health information and notices</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
-<a href="https://www.unicef.org/nepal/health"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>UNICEF Nepal</strong><small>Maternal and child health resources</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="https://www.who.int/nepal"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span><strong>WHO Nepal</strong><small>Public health updates and country resources</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a href="https://mohp.gov.np/"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span><strong>Ministry of Health and Population</strong><small>Government health information and notices</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+<a href="https://www.unicef.org/nepal/health"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span><strong>UNICEF Nepal</strong><small>Maternal and child health resources</small></span><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 </div></div></section>
 
 <section class="wrap section access" id="care-teams" aria-labelledby="access-title">
 <div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, students, and care providers</h2></div><p id="account-availability" tabindex="-1">Anyone can request access by email. Public accounts and appointments aren’t available yet. The checklist and library are open to everyone.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now, or email us if you’re interested in joining when accounts open.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><p>Please don’t send health information by email.</p></article>
-<article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>We’re preparing tools for verified clinicians to set availability and manage visit requests. Hospitals and care teams can contact us now about working with a school or college.</p><a href="#partnerships">Explore partnerships <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><h3>Students, patients, and caregivers</h3></div><p>Use the free resources now, or email us if you’re interested in joining when accounts open.</p><a href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20access%20request">Request access by email <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><p>Please don’t send health information by email.</p></article>
+<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg><h3>Doctors, nurses, and hospitals</h3></div><p>We’re preparing tools for verified clinicians to set availability and manage visit requests. Hospitals and care teams can contact us now about working with a school or college.</p><a href="#partnerships">Explore partnerships <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
 </div>
 </section>
 
 <section class="library-band" id="partnerships" aria-labelledby="partnerships-title"><div class="wrap section">
 <div class="section-heading"><div><p class="context">Partnership inquiries open</p><h2 id="partnerships-title">Connect students with local care teams</h2></div><p>We welcome schools, colleges, hospitals, and clinic teams in Nepal that want to plan an online care partnership.</p></div>
 <div class="roles">
-<article><div class="role-title"><svg aria-hidden="true"><use href="#library-icon"/></svg><h3>Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Agree on how students are invited, how their privacy is protected, and when parent or guardian consent is needed.</p></article>
-<article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Hospitals and care teams</h3></div><p>Work with education partners so verified clinicians can provide online support and guide students to in-person care when appropriate.</p></article>
+<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v14m0-14C9 3 5 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><h3>Schools and colleges</h3></div><p>Partner with a local hospital or clinic to give students a way to sign up for online support, starting with mental health. Agree on how students are invited, how their privacy is protected, and when parent or guardian consent is needed.</p></article>
+<article><div class="role-title"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9h6m-3-3v6m-2 9v-5h4v5"/></svg><h3>Hospitals and care teams</h3></div><p>Work with education partners so verified clinicians can provide online support and guide students to in-person care when appropriate.</p></article>
 </div>
-<div class="actions" style="margin-top:20px"><a class="button solid" href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20partnership">Email us about a partnership <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></div>
+<div class="actions" style="margin-top:20px"><a class="button solid" href="mailto:connectwellnepal@gmail.com?subject=Connect%20Well%20Nepal%20partnership">Email us about a partnership <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
 <p style="margin-top:8px">Please don’t include student names or health information in your email.</p>
 </div></section>
 
 <section class="wrap section" id="emergency" aria-labelledby="emergency-title">
 <div class="section-heading"><div><p class="context">Urgent help</p><h2 id="emergency-title">Emergency numbers in Nepal</h2></div><p>For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.</p></div>
 <div class="library-links emergency-links">
-<a href="tel:102"><span><strong>Ambulance</strong><small>Emergency medical transport</small></span><b>102</b></a>
-<a href="tel:100"><span><strong>Nepal Police</strong><small>Immediate police assistance</small></span><b>100</b></a>
-<a href="tel:101"><span><strong>Fire brigade</strong><small>Fire and rescue</small></span><b>101</b></a>
-<a href="tel:1166"><span><strong>Suicide prevention helpline</strong><small>Mental Hospital, Lagankhel</small></span><b>1166</b></a>
+<a href="tel:102"><span class="emergency-label"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg><span><strong>Ambulance</strong><small>Emergency medical transport</small></span></span><b>102</b></a>
+<a href="tel:100"><span class="emergency-label"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg><span><strong>Nepal Police</strong><small>Immediate police assistance</small></span></span><b>100</b></a>
+<a href="tel:101"><span class="emergency-label"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg><span><strong>Fire brigade</strong><small>Fire and rescue</small></span></span><b>101</b></a>
+<a href="tel:1166"><span class="emergency-label"><svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.4 2.3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 1.9-.6l2.3.4a2 2 0 0 1 1.9 2.7Z"/></svg><span><strong>Suicide prevention helpline</strong><small>Mental Hospital, Lagankhel</small></span></span><b>1166</b></a>
 </div>
 <p class="emergency-sources">Sources: <a href="https://heoc.mohp.gov.np/information-portal/ambulance-nepal">Health Emergency Operation Center</a>, <a href="https://ilars.gov.np/contact">Government of Nepal police emergency contact</a>, <a href="https://kathmandu.gov.np/en/contact">Kathmandu Metropolitan City</a>, and <a href="https://mhl.gov.np/">Mental Hospital, Lagankhel</a>. If an ambulance short code doesn’t connect, contact your nearest hospital or local ambulance provider directly.</p>
 </section>
