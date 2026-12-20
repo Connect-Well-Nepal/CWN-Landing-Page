@@ -4,7 +4,7 @@ on:
     branches: [pilot/early-access]
     paths: ['.github/workflows/verify-early-access.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify-and-build:
     strategy:
@@ -16,14 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          persist-credentials: false
+          persist-credentials: ${{ matrix.target == 'web' }}
       - name: Set up pinned Flutter and app source
         run: |
           set -euo pipefail
           git clone --depth 1 --branch 3.38.5 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = f6ff1529fd6d8af5f706051d9251ac9231c83407
           git init "$RUNNER_TEMP/app"
-          git -C "$RUNNER_TEMP/app" fetch --depth 1 https://github.com/Connect-Well-Nepal/connect-well-nepal.git 09aff32fa246f2e02261d3dfd2f1b681a86cce9d
+          git -C "$RUNNER_TEMP/app" fetch --depth 1 https://github.com/Connect-Well-Nepal/connect-well-nepal.git 8dae87a5b7339ef8ddea175fdeea8397c9414f26
           git -C "$RUNNER_TEMP/app" checkout --detach FETCH_HEAD
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Test shared Flutter code
@@ -44,6 +44,18 @@ jobs:
           name: pilot-web
           path: ${{ runner.temp }}/app/build/web/
           if-no-files-found: error
+      - name: Stage verified web build without publishing
+        if: matrix.target == 'web'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/pilot/early-access
+          test -s "$RUNNER_TEMP/app/build/web/main.dart.js"
+          rm -rf demo
+          mkdir demo
+          cp -R "$RUNNER_TEMP/app/build/web/." demo/
+          git add demo
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Stage tested early-access Flutter web bundle"
+          git push origin HEAD:refs/heads/pilot/early-access
       - name: Build Android test APK
         if: matrix.target == 'android'
         run: |
@@ -57,27 +69,3 @@ jobs:
           name: connectwell-android-pilot
           path: ${{ runner.temp }}/app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-  stage-web:
-    if: always()
-    needs: verify-and-build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Retrieve tested desktop and mobile web bundle
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: pilot-web
-          path: ${{ runner.temp }}/pilot-web
-      - name: Stage bundle without publishing
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/pilot/early-access
-          test -s "$RUNNER_TEMP/pilot-web/main.dart.js"
-          rm -rf demo
-          mkdir demo
-          cp -R "$RUNNER_TEMP/pilot-web/." demo/
-          git add demo
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Stage tested early-access Flutter web bundle"
-          git push origin HEAD:refs/heads/pilot/early-access
