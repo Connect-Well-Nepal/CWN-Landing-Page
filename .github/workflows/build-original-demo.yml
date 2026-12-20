@@ -1,0 +1,36 @@
+name: Build isolated Connect Well demo
+on:
+  push:
+    branches: [demo/original-ui]
+    paths: ['.github/workflows/build-original-demo.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and test the pinned app
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.38.5 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = f6ff1529fd6d8af5f706051d9251ac9231c83407
+          git init "$RUNNER_TEMP/app"
+          git -C "$RUNNER_TEMP/app" fetch --depth 1 https://github.com/Connect-Well-Nepal/connect-well-nepal.git c4291c3b1eaee9a3490d0844e9d75ceae694a197
+          git -C "$RUNNER_TEMP/app" checkout --detach FETCH_HEAD
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          cd "$RUNNER_TEMP/app"
+          bash tool/build_demo.sh
+      - name: Stage the tested bundle on this branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/demo/original-ui
+          test -f "$RUNNER_TEMP/app/build/web/main.dart.js"
+          mkdir -p demo
+          cp -R "$RUNNER_TEMP/app/build/web/." demo/
+          git add demo
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Stage verified offline Flutter demo bundle"
+          git push origin HEAD:refs/heads/demo/original-ui
