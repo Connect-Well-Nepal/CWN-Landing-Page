@@ -103,3 +103,17 @@ details p{margin:0 24px 17px 0}
 .role-cards .card>.btn,.role-links{margin-top:auto}
 .role-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .role-links .secondary{font-size:14px}
+
+/* Keep access labels visually distinct from buttons. */
+.phase {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid #d6e0ea;
+  background: #f2f6fa;
+  color: #304c64;
+  padding: .32rem .65rem;
+  border-radius: .4rem;
+  font-size: .82rem;
+  font-weight: 650;
+}
+.role-cards .secondary { line-height: 1.35; }
