@@ -1,109 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f8fb">
-  <meta name="description" content="Prepare for a health visit and find trusted resources from Nepal. ConnectWell Nepal is building online appointments and virtual visits for patients, caregivers, and care teams.">
-  <link rel="canonical" href="https://www.connectwellnepal.org/">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="home.css?v=20261220b">
-  <title>ConnectWell Nepal | Health resources and virtual care</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a2f5a">
+<meta name="description" content="Connect Well Nepal: a visit checklist and health resources for patients and caregivers, with online appointments and video visits in private testing.">
+<link rel="canonical" href="https://www.connectwellnepal.org/">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="google-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=20261220c">
+<title>Connect Well Nepal | Visits, clinicians and health resources</title>
 </head>
 <body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 5v2"/></symbol>
-    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 6 2 2 5-5"/></symbol>
-    <symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
-    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-  </svg>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="wrap bar">
-      <a href="#top" class="brand"><img src="Icon-maskable-512.png" width="40" height="40" alt=""><span>ConnectWell <b>Nepal</b></span></a>
-      <nav aria-label="Main navigation"><a href="#features">Resources</a><a href="#early-access">What’s next</a><a href="#faq">FAQ</a></nav>
-      <a href="demo/" class="btn btn-small">Health resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-  </header>
+<!-- Navigation icon shapes follow the original Flutter Material icons. -->
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="visits-icon" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V9h14v10zm0-12H5V5h14v2zM7 11h5v5H7z"/></symbol>
+<symbol id="library-icon" viewBox="0 0 24 24"><path d="M21 4c-1.1-.35-2.31-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 3.9 1 5v14c0 .25.25.5.5.5l.25-.05c1.35-.65 3.3-1.05 4.75-1.05 1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05l.25.05c.25 0 .5-.25.5-.5V5c-.6-.45-1.25-.75-2-1zm0 12.94c-1.1-.35-2.3-.54-3.5-.54-1.7 0-4.15.65-5.5 1.5V7c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v10.94zM3 6c1.06-.35 2.3-.5 3.5-.5 1.2 0 2.45.15 3.5.5v10.9c-1.1-.35-2.3-.5-3.5-.5-1.2 0-2.4.15-3.5.5V6z"/></symbol>
+<symbol id="clinicians-icon" viewBox="0 0 24 24"><path d="M10 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 19c0-2.7 4-4.5 8-4.5.6 0 1.2 0 1.8.13a6.2 6.2 0 0 0-.52 1.96c-.42-.06-.84-.09-1.28-.09-2.87 0-6 1.27-6 2.5h7.53A6 6 0 0 0 12.7 21H2v-2zm15-6a4 4 0 1 0 0 8c.74 0 1.43-.2 2.03-.56l2.26 2.27 1.42-1.42-2.27-2.26A4 4 0 0 0 17 13zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+<symbol id="profile-icon" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 8c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm-6 4c.64-.82 3.55-2 6-2s5.36 1.18 6 2H6z"/></symbol>
+<symbol id="video-icon" viewBox="0 0 24 24"><path d="M17 10.5V6c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h13c.55 0 1-.45 1-1v-4.5l5 4v-11l-5 4zM4 7h11v10H4V7z"/></symbol>
+<symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 11h10.17l-4.58-4.59L12 5l7 7-7 7-1.41-1.41L15.17 13H5z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a href="#top" class="brand" aria-label="Connect Well Nepal home"><img src="connectwell-logo.webp" alt="Connect Well Nepal" width="68" height="83"></a>
+<nav class="primary-nav" aria-label="Main navigation"><a href="#features">Platform</a><a href="#library">Resources</a><a href="#care-teams">Care teams</a></nav>
+<nav class="account-nav" aria-label="Account access"><a class="button outline" href="#account-availability">Log in</a><a class="button solid" href="#account-availability">Sign up</a></nav>
+</div></header>
+<main id="main">
+<section class="intro"><div class="wrap hero">
+<div class="hero-copy">
+<p class="context">Telehealth for Nepal</p>
+<h1>Prepare for your health visit</h1>
+<p class="lede">Use the visit checklist and find health information from Nepal. We’re testing the next step: booking a visit, meeting with a clinician by video, and helping care teams manage appointments.</p>
+<div class="actions"><a class="button solid" href="#checklist">Use the visit checklist <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a><a class="button text" href="#library">Browse health resources</a></div>
+</div>
+<section class="app-panel" id="checklist" aria-labelledby="checklist-title">
+<div class="app-top"><svg aria-hidden="true"><use href="#visits-icon"/></svg><strong>Visit checklist</strong><span>Available now</span></div>
+<div class="app-content">
+<h2 id="checklist-title">Ready for your appointment?</h2>
+<p>Check off each step as you go.</p>
+<form id="prep-list">
+<label><input type="checkbox" value="time">Confirm the time and time zone</label>
+<label><input type="checkbox" value="device">Charge your device and check your internet</label>
+<label><input type="checkbox" value="space">Find a quiet, private place</label>
+<label><input type="checkbox" value="questions">Have your questions ready</label>
+<div class="check-foot"><output id="prep-count" aria-live="polite">0 of 4 ready</output><button type="reset">Reset</button></div>
+</form>
+<p class="check-note" id="storage-note">No account or health details required.</p>
+</div>
+<nav class="app-tabs" aria-label="Explore the app">
+<a href="#visits"><svg aria-hidden="true"><use href="#visits-icon"/></svg>Visits</a>
+<a href="#care-teams"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg>Clinicians</a>
+<a href="#library"><svg aria-hidden="true"><use href="#library-icon"/></svg>Library</a>
+<a href="#account-availability"><svg aria-hidden="true"><use href="#profile-icon"/></svg>Profile</a>
+</nav>
+</section>
+</div></section>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="red-dot"></span> Telehealth for Nepal</span>
-          <h1 id="hero-title">A simpler way to prepare for care.</h1>
-          <p>Get ready for a visit, find trusted health information, and follow our work to bring online appointments and virtual visits to patients and care teams in Nepal.</p>
-          <div class="actions">
-            <a href="demo/" class="btn">Explore resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="#early-access" class="secondary">See what’s next <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="note"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg> No account needed for the checklist and resources.</p>
-        </div>
-        <figure class="showcase" aria-labelledby="preview-caption">
-          <svg class="trace" viewBox="0 0 570 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 355h103l32-57 45 83 46-142 52 116h64l36-64 37 64h255"/><path d="M-40 373h103l32-57 45 83 46-142 52 116h64l36-64 37 64h255"/></svg>
-          <figcaption id="preview-caption"><span><span class="preview-dot"></span> Inside the app</span><span class="preview-label">Available now</span></figcaption>
-          <div class="preview-card">
-            <div class="preview-top">
-              <span class="avatar" aria-hidden="true"><svg class="icon"><use href="#calendar"/></svg></span>
-              <div><strong>Visit checklist</strong><span>Progress stays on this device</span></div>
-            </div>
-            <div class="preview-visit">
-              <div class="visit-icon"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></div>
-              <div><strong>Get ready for your visit</strong><span>Four simple steps</span></div>
-            </div>
-            <a href="demo/" class="preview-link">Health resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <div class="showcase-foot">CONNECTWELL NEPAL &nbsp;/&nbsp; PATIENT RESOURCES</div>
-        </figure>
-      </div>
-    </section>
+<section class="wrap section" id="features" aria-labelledby="features-title">
+<div class="section-heading"><div><p class="context">The platform</p><h2 id="features-title">From finding care to getting ready</h2></div><p>The checklist and library are open now. Booking and video visits are in private testing.</p></div>
+<div class="feature-grid">
+<article id="visits"><span class="feature-icon"><svg aria-hidden="true"><use href="#visits-icon"/></svg></span><p class="status">Private testing</p><h3>Find a clinician and request a visit</h3><p>Browse clinicians, pick an available time, and check whether the care team has confirmed your request.</p></article>
+<article><span class="feature-icon"><svg aria-hidden="true"><use href="#video-icon"/></svg></span><p class="status">Private testing</p><h3>Join an online visit</h3><p>Open a confirmed appointment and join the call from Android or a browser. Live visits aren’t open to the public yet.</p></article>
+<article><span class="feature-icon"><svg aria-hidden="true"><use href="#library-icon"/></svg></span><p class="status open">Available now</p><h3>Prepare and find health information</h3><p>Use the checklist above and browse the library without creating an account. Caregivers can use both to help someone prepare.</p></article>
+</div>
+</section>
 
-    <div class="availability">
-      <div class="wrap"><strong><span class="green-dot"></span> Available now</strong><span>Visit preparation and health resources. Online bookings and live visits aren’t open yet.</span></div>
-    </div>
+<section class="library-band" id="library" aria-labelledby="library-title"><div class="wrap section">
+<div class="section-heading"><div><p class="context">Health library</p><h2 id="library-title">Health resources for Nepal</h2></div><p>Explore public health information from these organizations. Links open their official websites.</p></div>
+<div class="library-links">
+<a href="https://www.who.int/nepal"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>WHO Nepal</strong><small>Public health updates and country resources</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="https://mohp.gov.np/"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>Ministry of Health and Population</strong><small>Government health information and notices</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+<a href="https://www.unicef.org/nepal/health"><svg aria-hidden="true"><use href="#library-icon"/></svg><span><strong>UNICEF Nepal</strong><small>Maternal and child health resources</small></span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+</div></div></section>
 
-    <section class="section wrap" id="early-access" aria-labelledby="early-title">
-      <header class="section-heading"><span class="eyebrow">What’s next</span><h2 id="early-title">For patients, caregivers, and care teams.</h2><p>We’re building the same account and appointment experience for web and Android. Signups for the full platform aren’t open yet.</p></header>
-      <div class="cards role-cards">
-        <article class="card"><div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#video"/></svg></div><h3>Patients</h3><p>Find a verified clinician, request an available time, and join a confirmed visit from your phone or browser once booking opens.</p><a class="secondary" href="demo/">Use the visit checklist now <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></article>
-        <article class="card"><div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#people"/></svg></div><h3>Doctors and nurses</h3><p>Manage availability and visit requests through a verified professional account. Account verification comes before access to clinical tools.</p><span class="phase">In development</span></article>
-        <article class="card"><div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></div><h3>Caregivers</h3><p>Use the checklist to help someone prepare for a visit, and share public health resources without creating an account.</p><a class="secondary" href="#features">Find resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></article>
-      </div>
-    </section>
-
-    <section class="workflow" id="features" aria-labelledby="resources-title">
-      <div class="section wrap section-split" id="how-it-works">
-        <header class="section-heading"><span class="eyebrow">Inside the app</span><h2 id="resources-title">Tools you can use today.</h2><p>Start with the checklist or browse reliable health information. No signup is needed.</p><a href="demo/" class="secondary">Explore the app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></header>
-        <ol class="steps">
-          <li><span class="step-num">01</span><div><h3>Prepare for a visit</h3><p>Check off the basics before your next virtual visit. Your progress is saved locally.</p></div></li>
-          <li><span class="step-num">02</span><div><h3>Explore Nepal health resources</h3><p>Open public resources from WHO Nepal, Nepal’s Ministry of Health and Population, and UNICEF Nepal.</p></div></li>
-          <li><span class="step-num">03</span><div><h3>Help someone get ready</h3><p>Use the checklist together to review what they’ll need without sharing personal information.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="faq" class="section wrap section-split faq" aria-labelledby="faq-title">
-      <header class="section-heading"><span class="eyebrow">Good to know</span><h2 id="faq-title">Before you start.</h2></header>
-      <div>
-        <details><summary>Can I book a real appointment?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Not yet. You can use the resources now, but online booking, accounts, and live visits are not open to the public.</p></details>
-        <details><summary>Do I need to sign up or pay?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>No. You can use the visit checklist and health resources for free without signing in.</p></details>
-        <details><summary>What is saved?<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary><p>Checklist progress is saved on this device. You don’t need to share your name, email, or medical information to use it.</p></details>
-      </div>
-    </section>
-
-    <section class="wrap" aria-labelledby="cta-title"><div class="cta">
-      <div><span class="eyebrow">Free resources</span><h2 id="cta-title">Explore ConnectWell Nepal.</h2></div>
-      <a href="demo/" class="btn btn-white">Explore resources <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div></section>
-  </main>
-
-  <footer class="wrap footer">
-    <a href="#top" class="brand"><img src="Icon-maskable-512.png" width="32" height="32" alt=""><span>ConnectWell <b>Nepal</b></span></a>
-    <small>Health resources and virtual care for Nepal</small>
-    <a href="#top" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
-  </footer>
-</body>
-</html>
+<section class="wrap section access" id="care-teams" aria-labelledby="access-title">
+<div class="section-heading"><div><p class="context">Account access</p><h2 id="access-title">For patients, caregivers, and care teams</h2></div><p id="account-availability" tabindex="-1">Public signup and login aren’t open yet. You can use the checklist and library without an account.</p></div>
+<div class="roles">
+<article><div class="role-title"><svg aria-hidden="true"><use href="#profile-icon"/></svg><h3>Patients and caregivers</h3></div><p>Use the free resources now. Patient accounts are being tested for booking and keeping track of visits.</p><a href="#checklist">Try the visit checklist <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+<article><div class="role-title"><svg aria-hidden="true"><use href="#clinicians-icon"/></svg><h3>Doctors, nurses, and other care providers</h3></div><p>We’re testing professional accounts for setting availability, confirming visit requests, and joining online appointments. Public enrollment isn’t open yet.</p><a href="#features">See what’s in testing <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a></article>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><strong>Connect Well Nepal</strong><p>This site is not for medical emergencies.</p><a href="#top">Back to top ↑</a></div></footer>
+<script src="homepage-checklist.js" defer></script>
+</body></html>
