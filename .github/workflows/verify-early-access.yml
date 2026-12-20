@@ -1,0 +1,83 @@
+name: Build and verify ConnectWell Nepal pilot
+on:
+  push:
+    branches: [pilot/early-access]
+    paths: ['.github/workflows/verify-early-access.yml']
+permissions:
+  contents: read
+jobs:
+  verify-and-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [web, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up pinned Flutter and app source
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.38.5 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = f6ff1529fd6d8af5f706051d9251ac9231c83407
+          git init "$RUNNER_TEMP/app"
+          git -C "$RUNNER_TEMP/app" fetch --depth 1 https://github.com/Connect-Well-Nepal/connect-well-nepal.git 09aff32fa246f2e02261d3dfd2f1b681a86cce9d
+          git -C "$RUNNER_TEMP/app" checkout --detach FETCH_HEAD
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Test shared Flutter code
+        run: |
+          cd "$RUNNER_TEMP/app"
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub lib/screens/demo_home.dart lib/screens/pilot_resources_screen.dart test/demo_flow_test.dart
+          flutter test --no-pub --dart-define=CWN_DEMO=true --reporter expanded
+      - name: Build static web app
+        if: matrix.target == 'web'
+        run: |
+          cd "$RUNNER_TEMP/app"
+          bash tool/build_demo.sh
+      - name: Upload tested web bundle
+        if: matrix.target == 'web'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pilot-web
+          path: ${{ runner.temp }}/app/build/web/
+          if-no-files-found: error
+      - name: Build Android test APK
+        if: matrix.target == 'android'
+        run: |
+          cd "$RUNNER_TEMP/app"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          flutter build apk --debug --no-pub --dart-define=CWN_DEMO=true --target-platform android-arm64
+      - name: Upload Android test APK
+        if: matrix.target == 'android'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: connectwell-android-pilot
+          path: ${{ runner.temp }}/app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+  stage-web:
+    if: always()
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Retrieve tested desktop and mobile web bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pilot-web
+          path: ${{ runner.temp }}/pilot-web
+      - name: Stage bundle without publishing
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/pilot/early-access
+          test -s "$RUNNER_TEMP/pilot-web/main.dart.js"
+          rm -rf demo
+          mkdir demo
+          cp -R "$RUNNER_TEMP/pilot-web/." demo/
+          git add demo
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Stage tested early-access Flutter web bundle"
+          git push origin HEAD:refs/heads/pilot/early-access
