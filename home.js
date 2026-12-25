@@ -651,8 +651,8 @@
       return {
         urgent: false,
         reply: ne
-          ? 'म नेपाली र अङ्ग्रेजीमा सहयोग गर्न सक्छु। लाइभ AI सर्भर जडान भएपछि सबै प्रकारका खुला प्रश्नहरूको उत्तर अझ विस्तृत रूपमा दिन सकिनेछ। अहिले अभ्यास उपकरण, साझेदारी, सेवा प्रक्रिया वा आपतकालीन नम्बरबारे सोध्नुहोस्।'
-          : 'Once the Cloud Run backend (cwn-api) is connected, I can answer open-ended questions with live AI. Right now ask about breathing tools, health guides, partnerships, care flow, or Nepal emergency numbers.',
+          ? 'म नेपाली र अङ्ग्रेजीमा सहयोग गर्न सक्छु। अहिले यो निजी, स्थानीय मार्गदर्शक प्रिव्यू हो। अभ्यास उपकरण, स्वास्थ्य मार्गदर्शिका, साझेदारी, सेवा प्रक्रिया वा नेपालका आपतकालीन नम्बरबारे सोध्नुहोस्।'
+          : 'This is a private, local guide preview (no messages are stored). Ask about breathing tools, health guides, partnerships, how care works, or Nepal emergency numbers.',
       };
     };
 
@@ -694,7 +694,7 @@
   }
 
   // -------------------------------------------------------
-  // CONTACT FORM (contact.html) -> Cloud Run Firestore API + fallback
+  // CONTACT FORM (contact.html) -> Mailto/copy draft (or optional API endpoint)
   // -------------------------------------------------------
   const connectForm = document.getElementById('connect-form');
   if (connectForm) {
