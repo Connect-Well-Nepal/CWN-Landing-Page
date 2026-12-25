@@ -506,3 +506,38 @@ dialog.guide-dialog::backdrop { background: rgba(10, 20, 40, 0.62); backdrop-fil
   .mood-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 }
 @media (max-width: 420px) { .expanded-footer { grid-template-columns: 1fr; } }
+
+/* Login & Admin Inquiries Dashboard */
+.auth-shell { max-width: 520px; margin-inline: auto; padding: clamp(24px, 4vw, 38px); background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); text-align: center; display: grid; gap: 16px; }
+.auth-shell[hidden], .signed-in-shell[hidden], #admin-inquiries-section[hidden], #member-hub-section[hidden] { display: none; }
+.auth-shell h2 { font-size: 26px; }
+.auth-shell p { color: var(--muted); font-size: 15px; }
+.google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; width: 100%; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--bg-elevated); color: var(--ink-strong); font-size: 15.5px; font-weight: 650; cursor: pointer; box-shadow: var(--shadow-sm); transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease; }
+.google-btn:hover { background: var(--bg-subtle); border-color: var(--ink-strong); transform: translateY(-1px); }
+.google-btn svg { width: 20px; height: 20px; }
+.auth-note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+.signed-in-shell { display: grid; gap: 24px; }
+.profile-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px 24px; background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.profile-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.profile-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
+.profile-avatar[hidden] { display: none; }
+.profile-meta strong { display: block; font-size: 18px; color: var(--ink-strong); }
+.profile-meta span { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.admin-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.admin-toolbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-toolbar select { min-height: 40px; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--bg-elevated); color: var(--ink); font-size: 14px; }
+.admin-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat-chip { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--bg-subtle); border: 1px solid var(--line); color: var(--ink-strong); }
+.inquiries-list { display: grid; gap: 12px; }
+.inquiry-card { padding: 18px 20px; border-radius: var(--radius-md); background: var(--bg-elevated); border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; gap: 8px; }
+.inquiry-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.inquiry-card-head strong { font-size: 16.5px; color: var(--ink-strong); margin-right: 8px; }
+.inquiry-role { font-size: 13px; color: var(--muted); }
+.inquiry-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; color: var(--muted); }
+.inquiry-message { font-size: 14.5px; color: var(--ink); padding: 10px 12px; background: var(--bg-subtle); border-radius: var(--radius-sm); white-space: pre-wrap; }
+.inquiry-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.status-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.status-new { background: var(--rose-bg); color: var(--crimson); }
+.status-reviewed { background: var(--teal-bg); color: var(--teal); }
+.status-archived { background: var(--bg-subtle); color: var(--muted); border: 1px solid var(--line); }
+
