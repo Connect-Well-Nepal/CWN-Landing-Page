@@ -5,31 +5,46 @@
     theme: 'cwn-theme.v1',
     lang: 'cwn-lang.v1',
     bookmarks: 'cwn-guide-bookmarks.v1',
+    moods: 'cwn-mood-log.v1',
+    partnerCheck: 'cwn-partner-check.v1',
   };
 
-  const readStorage = (key, fallback) => {
+  const API_BASE = (document.querySelector('meta[name="cwn-api-base"]')?.content || '').trim().replace(/\/+$/, '');
+  const I18N = window.CWN_I18N || { en: {}, ne: {} };
+  const GUIDES = window.CWN_GUIDES || [];
+
+  const readJSON = (key, fallback) => {
     try {
-      const value = localStorage.getItem(key);
-      return value === null ? fallback : value;
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch {
       return fallback;
     }
   };
-
-  const writeStorage = (key, value) => {
+  const readStr = (key, fallback) => {
     try {
-      localStorage.setItem(key, value);
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : raw;
     } catch {
-      // Storage unavailable (private browsing); keep working in memory.
+      return fallback;
     }
   };
+  const writeStr = (key, value) => {
+    try { localStorage.setItem(key, value); } catch {}
+  };
 
-  const prefersReducedMotion = () =>
+  const prefersReduced = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // =========================================================
-  // 1. THEME TOGGLE (Light / Dark)
-  // =========================================================
+  let currentLang = readStr(STORAGE.lang, 'en') === 'ne' ? 'ne' : 'en';
+  const t = (key, fallback = '') => (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en && I18N.en[key]) || fallback || key;
+
+  // Hooks re-run whenever the user switches EN <-> नेपाली
+  const onLangChangeHooks = [];
+
+  // -------------------------------------------------------
+  // THEME TOGGLE
+  // -------------------------------------------------------
   const themeBtn = document.getElementById('theme-toggle');
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -37,953 +52,754 @@
     const isDark = theme === 'dark';
     themeBtn.setAttribute('aria-pressed', String(isDark));
     themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    themeBtn.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
     const sun = themeBtn.querySelector('.icon-sun');
     const moon = themeBtn.querySelector('.icon-moon');
     if (sun) sun.style.display = isDark ? 'block' : 'none';
     if (moon) moon.style.display = isDark ? 'none' : 'block';
   };
-
-  const savedTheme = readStorage(STORAGE.theme, '');
-  const initialTheme =
+  const savedTheme = readStr(STORAGE.theme, '');
+  applyTheme(
     savedTheme === 'dark' || savedTheme === 'light'
       ? savedTheme
       : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
-        : 'light';
-  applyTheme(initialTheme);
-
+        : 'light'
+  );
   themeBtn?.addEventListener('click', () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     applyTheme(next);
-    writeStorage(STORAGE.theme, next);
+    writeStr(STORAGE.theme, next);
   });
 
-  // =========================================================
-  // 2. LANGUAGE SWITCH (EN / नेपाली)
-  // =========================================================
-  const TRANSLATIONS = {
-    en: {
-      'nav.how': 'How care works',
-      'nav.who': 'Who it’s for',
-      'nav.resources': 'Resources',
-      'nav.partners': 'Partnerships',
-      'nav.account': 'Account access',
-      'nav.connect': 'Connect with us',
-      'urgent.label': 'Urgent help in Nepal?',
-      'urgent.ambulance': 'Ambulance: 102',
-      'urgent.helpline': 'Mental health helpline: 1166',
-      'urgent.all': 'All emergency numbers',
-      'hero.eyebrow': 'Mental health and everyday care in Nepal',
-      'hero.title': 'A simpler way to start getting care',
-      'hero.lede':
-        'Connect Well Nepal is building a way for students and families to get mental-health support and everyday care. Choose an online chat with a clinician or request an in-person visit at a participating clinic. No online visit is required first.',
-      'hero.cta1': 'Explore health resources',
-      'hero.cta2': 'Partner with us',
-      'hero.open': 'Open now:',
-      'hero.openText':
-        'Free guides, breathing & grounding tools, Sathi navigation preview, and partnership inquiries. Public accounts and appointments aren’t open yet.',
-      'aud.title': 'Find your starting point',
-      'aud.s1.t': 'Students and families',
-      'aud.s1.d': 'Use free self-care tools, read guides, and see what’s planned.',
-      'aud.s2.t': 'Schools and colleges',
-      'aud.s2.d': 'Plan a student support partnership with a local care team.',
-      'aud.s3.t': 'Clinicians and hospitals',
-      'aud.s3.d': 'Get in touch about offering online and in-person care.',
-      'num.eyebrow': 'Why Connect Well Nepal',
-      'num.title': 'Why earlier access matters',
-      'num.desc':
-        'In Nepal, young people with symptoms are far more likely to talk to a friend than to a professional. The figures below come from Nepal’s 2024–25 national household survey.',
-      'path.eyebrow': 'The care pathway',
-      'path.title': 'Choose online chat or an in-person visit',
-      'path.desc': 'Here’s what we’re building. Public booking isn’t open yet.',
-      'lib.eyebrow': 'Wellbeing and self-care',
-      'lib.title': 'Health and wellbeing resources',
-      'lib.desc': 'Try these free tools and practical guides today. No account is needed.',
-      'sathi.eyebrow': 'Interactive preview · Navigation guide',
-      'sathi.title': 'ConnectWell Sathi',
-      'sathi.desc':
-        'Ask where to find free guides, breathing tools, partnership details, or emergency help. This preview uses simple local rules — it won’t diagnose conditions, recommend treatment, or replace a clinician.',
-      'faq.eyebrow': 'Good to know',
-      'faq.title': 'Common questions',
-      'faq.desc': 'What you can use today and how to get involved.',
-      'con.eyebrow': 'Get in touch',
-      'con.title': 'Connect with us',
-      'con.desc':
-        'Tell us whether you’re exploring access, joining as a clinician, or representing a school, college, hospital, or clinic.',
-      'em.eyebrow': 'Urgent help',
-      'em.title': 'Emergency numbers in Nepal',
-      'em.desc': 'For urgent help, call the appropriate service. Don’t wait for a reply from Connect Well Nepal.',
-      'form.title': 'Send an inquiry',
-      'form.submit': 'Prepare inquiry email',
-    },
-    ne: {
-      'nav.how': 'सेवा कसरी चल्छ',
-      'nav.who': 'कसका लागि',
-      'nav.resources': 'स्रोतहरू',
-      'nav.partners': 'साझेदारी',
-      'nav.account': 'खाता पहुँच',
-      'nav.connect': 'हामीसँग जोडिनुहोस्',
-      'urgent.label': 'नेपालमा तुरुन्त सहयोग चाहियो?',
-      'urgent.ambulance': 'एम्बुलेन्स: १०२',
-      'urgent.helpline': 'मानसिक स्वास्थ्य हेल्पलाइन: ११६६',
-      'urgent.all': 'सबै आपतकालीन नम्बरहरू',
-      'hero.eyebrow': 'नेपालमा मानसिक स्वास्थ्य र दैनिक स्वास्थ्य सेवा',
-      'hero.title': 'स्वास्थ्य सेवा सुरु गर्ने सजिलो बाटो',
-      'hero.lede':
-        'कनेक्ट वेल नेपाल विद्यार्थी र परिवारका लागि मानसिक स्वास्थ्य तथा दैनिक सेवाको सरल माध्यम बनाउँदैछ। चिकित्सकसँग अनलाइन च्याट रोज्नुहोस् वा सहभागी क्लिनिकमा प्रत्यक्ष भेटको अनुरोध गर्नुहोस्। पहिले अनलाइन परामर्श अनिवार्य छैन।',
-      'hero.cta1': 'स्वास्थ्य स्रोतहरू हेर्नुहोस्',
-      'hero.cta2': 'हामीसँग साझेदारी गर्नुहोस्',
-      'hero.open': 'अहिले उपलब्ध:',
-      'hero.openText':
-        'निःशुल्क मार्गदर्शिका, श्वासप्रश्वास र ग्राउन्डिङ अभ्यास, साथी नेभिगेसन प्रिव्यू र साझेदारी अनुरोधहरू। सार्वजनिक खाता र अपोइन्टमेन्ट अझै खुलेको छैन।',
-      'aud.title': 'आफ्नो सुरुवाती बाटो छान्नुहोस्',
-      'aud.s1.t': 'विद्यार्थी र परिवार',
-      'aud.s1.d': 'निःशुल्क स्व-हेरचाह उपकरण र मार्गदर्शिकाहरू प्रयोग गर्नुहोस्।',
-      'aud.s2.t': 'विद्यालय र कलेज',
-      'aud.s2.d': 'स्थानीय स्वास्थ्य टोलीसँग विद्यार्थी सहयोग साझेदारी योजना बनाउनुहोस्।',
-      'aud.s3.t': 'चिकित्सक र अस्पताल',
-      'aud.s3.d': 'अनलाइन र प्रत्यक्ष सेवा प्रदान गर्न हामीसँग सम्पर्क गर्नुहोस्।',
-      'num.eyebrow': 'किन कनेक्ट वेल नेपाल',
-      'num.title': 'छिटो पहुँच किन महत्वपूर्ण छ',
-      'num.desc':
-        'नेपालमा लक्षण देखिएका युवाहरू विशेषज्ञभन्दा साथीसँग कुरा गर्न धेरै रुचाउँछन्। तलका तथ्याङ्कहरू नेपालको २०२४–२५ राष्ट्रिय सर्वेक्षणबाट लिइएका हुन्।',
-      'path.eyebrow': 'सेवा प्रक्रिया',
-      'path.title': 'अनलाइन च्याट वा प्रत्यक्ष भेट छान्नुहोस्',
-      'path.desc': 'हामी के बनाउँदैछौं भन्ने जानकारी। सार्वजनिक बुकिङ अझै खुलेको छैन।',
-      'lib.eyebrow': 'मानसिक शान्ति र स्व-हेरचाह',
-      'lib.title': 'स्वास्थ्य र कल्याण स्रोतहरू',
-      'lib.desc': 'कुनै खाता बिना नै आज यी निःशुल्क उपकरण र मार्गदर्शिका प्रयोग गर्नुहोस्।',
-      'sathi.eyebrow': 'इन्टर्याक्टिभ प्रिव्यू · नेभिगेसन गाइड',
-      'sathi.title': 'कनेक्टवेल साथी',
-      'sathi.desc':
-        'निःशुल्क मार्गदर्शिका, श्वासप्रश्वास अभ्यास, साझेदारी वा आपतकालीन नम्बरहरू कहाँ भेटिन्छ भनेर सोध्नुहोस्। यो गाइडले रोग पहिचान गर्दैन र चिकित्सकको विकल्प होइन।',
-      'faq.eyebrow': 'जान्नुपर्ने कुरा',
-      'faq.title': 'सामान्य प्रश्नहरू',
-      'faq.desc': 'आज के प्रयोग गर्न सकिन्छ र कसरी जोडिने।',
-      'con.eyebrow': 'सम्पर्कमा रहनुहोस्',
-      'con.title': 'हामीसँग जोडिनुहोस्',
-      'con.desc':
-        'खाता पहुँच, चिकित्सक सहभागिता, वा विद्यालय/कलेज/अस्पताल साझेदारीका लागि लेख्नुहोस्।',
-      'em.eyebrow': 'तुरुन्त सहयोग',
-      'em.title': 'नेपालका आपतकालीन नम्बरहरू',
-      'em.desc': 'आपतकालीन अवस्थाका लागि सिधै सम्बन्धित सेवामा फोन गर्नुहोस्।',
-      'form.title': 'जानकारी अनुरोध पठाउनुहोस्',
-      'form.submit': 'इमेल मस्यौदा तयार गर्नुहोस्',
-    },
-  };
-
+  // -------------------------------------------------------
+  // LANGUAGE TOGGLE (100% EN / नेपाली)
+  // -------------------------------------------------------
   const langBtn = document.getElementById('lang-toggle');
   const applyLang = (lang) => {
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-    document.documentElement.lang = lang === 'ne' ? 'ne' : 'en';
+    currentLang = lang === 'ne' ? 'ne' : 'en';
+    document.documentElement.lang = currentLang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+      const k = el.getAttribute('data-i18n');
+      const val = t(k);
+      if (val) el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-ph');
+      const val = t(k);
+      if (val) el.setAttribute('placeholder', val);
     });
     if (langBtn) {
-      langBtn.textContent = lang === 'ne' ? 'EN' : 'नेपाली';
-      langBtn.setAttribute('aria-label', lang === 'ne' ? 'Switch language to English' : 'भाषा नेपालीमा बदल्नुहोस्');
+      langBtn.textContent = currentLang === 'ne' ? 'EN' : 'नेपाली';
+      langBtn.setAttribute('aria-label', currentLang === 'ne' ? 'Switch language to English' : 'भाषा नेपालीमा बदल्नुहोस्');
     }
+    onLangChangeHooks.forEach((fn) => fn());
   };
-
-  const savedLang = readStorage(STORAGE.lang, 'en');
-  let currentLang = savedLang === 'ne' ? 'ne' : 'en';
-  applyLang(currentLang);
-
   langBtn?.addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'ne' : 'en';
-    applyLang(currentLang);
-    writeStorage(STORAGE.lang, currentLang);
+    const next = currentLang === 'en' ? 'ne' : 'en';
+    writeStr(STORAGE.lang, next);
+    applyLang(next);
   });
 
-  // =========================================================
-  // 3. HEADER, SCROLL PROGRESS, SCROLL SPY & MOBILE MENU
-  // =========================================================
+  // -------------------------------------------------------
+  // HEADER, SCROLL PROGRESS, REVEAL & MOBILE MENU
+  // -------------------------------------------------------
   const header = document.querySelector('.site-header');
   const progressBar = document.querySelector('.scroll-progress');
-  const navLinks = [...document.querySelectorAll('.site-header .primary-nav a[href^="#"]')];
-
   const onScroll = () => {
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 8);
     if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, y / h)) : 0})`;
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if ('IntersectionObserver' in window) {
-    const sectionIds = [...new Set(navLinks.map((a) => a.getAttribute('href')?.slice(1)).filter(Boolean))];
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          navLinks.forEach((a) => {
-            a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
-          });
+  if ('IntersectionObserver' in window && !prefersReduced()) {
+    const obs = new IntersectionObserver(
+      (entries, o) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            o.unobserve(e.target);
+          }
         });
       },
-      { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
+      { threshold: 0.1 }
     );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) spyObserver.observe(el);
-    });
-
-    const revealEls = document.querySelectorAll('.reveal');
-    if (prefersReducedMotion()) {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver(
-        (entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      revealEls.forEach((el) => revealObserver.observe(el));
-    }
+    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
   } else {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Mobile menu accessibility
   const menu = document.querySelector('.mobile-menu');
   const summary = menu?.querySelector('summary');
   if (menu && summary) {
-    const syncExpanded = () => summary.setAttribute('aria-expanded', String(menu.open));
-    syncExpanded();
-    menu.addEventListener('toggle', syncExpanded);
-    menu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
+    const sync = () => summary.setAttribute('aria-expanded', String(menu.open));
+    sync();
+    menu.addEventListener('toggle', sync);
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
         menu.open = false;
-        syncExpanded();
-        summary.focus({ preventScroll: true });
+        sync();
       }
     });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.open) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
         menu.open = false;
-        syncExpanded();
+        sync();
         summary.focus();
       }
     });
   }
 
-  // =========================================================
-  // 4. CUSTOM WALKTHROUGH VIDEO CONTROLS
-  // =========================================================
+  // -------------------------------------------------------
+  // VIDEO CONTROLS (Home page)
+  // -------------------------------------------------------
   const film = document.getElementById('care-pathway-video');
-  const playBtn = document.getElementById('video-play-btn');
-  const muteBtn = document.getElementById('video-mute-btn');
-  const restartBtn = document.getElementById('video-restart-btn');
-  const videoTrack = document.getElementById('video-track');
-  const videoFill = document.getElementById('video-fill');
-  const videoTime = document.getElementById('video-time');
-
-  const formatSec = (s) => {
-    const sec = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0));
-    return `0:${String(sec).padStart(2, '0')}`;
-  };
-
   if (film) {
-    const syncVideoUI = () => {
-      if (playBtn) {
-        const paused = film.paused || film.ended;
-        playBtn.setAttribute('aria-label', paused ? 'Play walkthrough video' : 'Pause walkthrough video');
-        playBtn.querySelector('.label').textContent = paused ? 'Play' : 'Pause';
-      }
+    const playBtn = document.getElementById('video-play-btn');
+    const muteBtn = document.getElementById('video-mute-btn');
+    const restartBtn = document.getElementById('video-restart-btn');
+    const track = document.getElementById('video-track');
+    const fill = document.getElementById('video-fill');
+    const timeEl = document.getElementById('video-time');
+    const fmt = (s) => `0:${String(Math.max(0, Math.floor(Number.isFinite(s) ? s : 0))).padStart(2, '0')}`;
+    const sync = () => {
+      if (playBtn) playBtn.textContent = film.paused || film.ended ? (currentLang === 'ne' ? 'चलाउनुहोस्' : 'Play') : (currentLang === 'ne' ? 'रोक्नुहोस्' : 'Pause');
+      if (restartBtn) restartBtn.textContent = currentLang === 'ne' ? 'पुनः हेर्नुहोस्' : 'Replay';
       if (muteBtn) {
-        muteBtn.setAttribute('aria-label', film.muted ? 'Unmute video' : 'Mute video');
         muteBtn.setAttribute('aria-pressed', String(film.muted));
-        muteBtn.textContent = film.muted ? 'Muted' : 'Sound';
+        muteBtn.textContent = film.muted ? (currentLang === 'ne' ? 'म्युट' : 'Muted') : (currentLang === 'ne' ? 'आवाज' : 'Sound');
       }
-      if (videoFill && film.duration) {
-        videoFill.style.width = `${(film.currentTime / film.duration) * 100}%`;
-      }
-      if (videoTime) {
-        videoTime.textContent = `${formatSec(film.currentTime)} / ${formatSec(film.duration || 18)}`;
-      }
+      if (fill && film.duration) fill.style.width = `${(film.currentTime / film.duration) * 100}%`;
+      if (timeEl) timeEl.textContent = `${fmt(film.currentTime)} / ${fmt(film.duration || 18)}`;
     };
-
-    film.addEventListener('play', syncVideoUI);
-    film.addEventListener('pause', syncVideoUI);
-    film.addEventListener('ended', syncVideoUI);
-    film.addEventListener('timeupdate', syncVideoUI);
-    film.addEventListener('loadedmetadata', syncVideoUI);
-    film.addEventListener('volumechange', syncVideoUI);
-
-    playBtn?.addEventListener('click', () => {
-      if (film.paused || film.ended) {
-        if (film.ended) film.currentTime = 0;
-        film.play().catch(() => {});
-      } else {
-        film.pause();
-      }
-    });
-
-    muteBtn?.addEventListener('click', () => {
-      film.muted = !film.muted;
-      syncVideoUI();
-    });
-
-    restartBtn?.addEventListener('click', () => {
-      film.currentTime = 0;
-      film.play().catch(() => {});
-    });
-
-    videoTrack?.addEventListener('click', (event) => {
+    ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'volumechange'].forEach((ev) => film.addEventListener(ev, sync));
+    playBtn?.addEventListener('click', () => (film.paused || film.ended ? film.play().catch(() => {}) : film.pause()));
+    muteBtn?.addEventListener('click', () => { film.muted = !film.muted; sync(); });
+    restartBtn?.addEventListener('click', () => { film.currentTime = 0; film.play().catch(() => {}); });
+    track?.addEventListener('click', (e) => {
       if (!film.duration) return;
-      const rect = videoTrack.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-      film.currentTime = ratio * film.duration;
-      syncVideoUI();
+      const r = track.getBoundingClientRect();
+      film.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * film.duration;
+      sync();
     });
-
-    syncVideoUI();
-    if (!prefersReducedMotion()) {
-      film.play().catch(() => {
-        syncVideoUI();
-      });
-    }
+    onLangChangeHooks.push(sync);
+    sync();
+    if (!prefersReduced()) film.play().catch(sync);
   }
 
-  // =========================================================
-  // 5. GUIDED BREATHING TIMER (Box 4-4-4-4 & Calming 4-7-8)
-  // =========================================================
-  const PATTERNS = {
-    box: {
-      name: 'Box Breathing',
-      phases: [
-        { label: 'Breathe in', hint: 'Slowly inhale through your nose.', secs: 4, scale: 1.48 },
-        { label: 'Hold gently', hint: 'Rest with full lungs without straining.', secs: 4, scale: 1.48 },
-        { label: 'Breathe out', hint: 'Exhale steadily through your mouth.', secs: 4, scale: 1.0 },
-        { label: 'Pause', hint: 'Relax your shoulders before the next breath.', secs: 4, scale: 1.0 },
-      ],
-    },
-    calm: {
-      name: '4-7-8 Calming',
-      phases: [
-        { label: 'Breathe in', hint: 'Quietly inhale through your nose.', secs: 4, scale: 1.48 },
-        { label: 'Hold', hint: 'Keep your jaw and shoulders soft.', secs: 7, scale: 1.48 },
-        { label: 'Breathe out', hint: 'Slow, long exhale through your mouth.', secs: 8, scale: 1.0 },
-      ],
-    },
-  };
-
-  const orb = document.getElementById('breath-orb');
-  const phaseTitle = document.getElementById('breath-phase');
-  const phaseHint = document.getElementById('breath-hint');
-  const cycleCountEl = document.getElementById('breath-cycles');
-  const breathStartBtn = document.getElementById('breath-start');
-  const breathResetBtn = document.getElementById('breath-reset');
-  const modeBtns = [...document.querySelectorAll('[data-breath-mode]')];
-
-  let breathMode = 'box';
-  let breathRunning = false;
-  let breathTimer = null;
-  let phaseIndex = 0;
-  let secondsLeft = PATTERNS.box.phases[0].secs;
-  let cycles = 0;
-
-  const renderBreath = () => {
-    const p = PATTERNS[breathMode].phases[phaseIndex];
-    if (orb) {
-      orb.textContent = breathRunning ? String(secondsLeft) : String(p.secs);
-      if (!prefersReducedMotion()) {
-        orb.style.transform = breathRunning ? `scale(${p.scale})` : 'scale(1)';
-      }
-    }
-    if (phaseTitle) phaseTitle.textContent = breathRunning ? p.label : 'Ready when you are';
-    if (phaseHint) phaseHint.textContent = breathRunning ? p.hint : `Using ${PATTERNS[breathMode].name}. Press start to begin.`;
-    if (cycleCountEl) cycleCountEl.textContent = String(cycles);
-    if (breathStartBtn) breathStartBtn.textContent = breathRunning ? 'Pause' : 'Start breathing';
-  };
-
-  const stopBreath = () => {
-    breathRunning = false;
-    clearInterval(breathTimer);
-    breathTimer = null;
-    renderBreath();
-  };
-
-  const tickBreath = () => {
-    secondsLeft -= 1;
-    if (secondsLeft <= 0) {
-      const phases = PATTERNS[breathMode].phases;
-      phaseIndex = (phaseIndex + 1) % phases.length;
-      if (phaseIndex === 0) cycles += 1;
-      secondsLeft = phases[phaseIndex].secs;
-    }
-    renderBreath();
-  };
-
-  breathStartBtn?.addEventListener('click', () => {
-    if (breathRunning) {
-      stopBreath();
-    } else {
-      breathRunning = true;
-      renderBreath();
-      breathTimer = setInterval(tickBreath, 1000);
-    }
-  });
-
-  breathResetBtn?.addEventListener('click', () => {
-    stopBreath();
-    phaseIndex = 0;
-    cycles = 0;
-    secondsLeft = PATTERNS[breathMode].phases[0].secs;
-    renderBreath();
-  });
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.getAttribute('data-breath-mode');
-      if (!PATTERNS[next]) return;
-      breathMode = next;
-      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      stopBreath();
-      phaseIndex = 0;
-      cycles = 0;
-      secondsLeft = PATTERNS[breathMode].phases[0].secs;
-      renderBreath();
-    });
-  });
-  renderBreath();
-
-  // =========================================================
-  // 6. INTERACTIVE 5-4-3-2-1 GROUNDING EXERCISE
-  // =========================================================
-  const GROUNDING_STEPS = [
-    { num: 5, title: 'Things you can see', prompt: 'Look slowly around the room and notice five details.', items: ['A color or pattern nearby', 'Light or shadow on a wall', 'An everyday object you use', 'Something outside or far away', 'A small detail you missed before'] },
-    { num: 4, title: 'Things you can feel', prompt: 'Notice four physical sensations right now.', items: ['Your feet resting on the floor', 'The texture of your clothes', 'The temperature of the air', 'Your hands or shoulders resting'] },
-    { num: 3, title: 'Things you can hear', prompt: 'Listen quietly for three layers of sound.', items: ['A distant sound outside', 'A steady sound in the room', 'Your own breathing'] },
-    { num: 2, title: 'Things you can smell', prompt: 'Notice two subtle scents around you.', items: ['Air, food, or tea nearby', 'Fresh soap, paper, or clothes'] },
-    { num: 1, title: 'Thing you can taste or appreciate', prompt: 'Pause for one steady anchor before continuing.', items: ['Take one sip of water or one slow breath'] },
-  ];
-
-  const groundingBox = document.getElementById('grounding-box');
-  const groundingProgress = document.getElementById('grounding-progress');
-  const groundingPrev = document.getElementById('grounding-prev');
-  const groundingNext = document.getElementById('grounding-next');
-  const groundingReset = document.getElementById('grounding-reset');
-  let gStep = 0;
-  let gChecked = {};
-
-  const renderGrounding = () => {
-    if (!groundingBox || !groundingProgress) return;
-    groundingProgress.innerHTML = GROUNDING_STEPS.map((_, i) => {
-      const cls = i < gStep ? 'is-done' : i === gStep ? 'is-active' : '';
-      return `<span class="grounding-dot ${cls}" aria-hidden="true"></span>`;
-    }).join('');
-
-    if (gStep >= GROUNDING_STEPS.length) {
-      groundingBox.innerHTML = `
-        <div class="grounding-step-head">
-          <span class="grounding-num" style="background:var(--teal-bg);color:var(--teal)">✓</span>
-          <strong>Check-in complete</strong>
-        </div>
-        <p class="tool-desc">Notice how your body feels right now. If distress stays heavy or unsafe, talk with someone you trust or call the 24/7 helpline at <strong>1166</strong>.</p>
-      `;
-      if (groundingPrev) groundingPrev.disabled = false;
-      if (groundingNext) {
-        groundingNext.textContent = 'Start again';
-      }
-      return;
-    }
-
-    const step = GROUNDING_STEPS[gStep];
-    const itemsHtml = step.items
-      .map((label, idx) => {
-        const key = `${gStep}-${idx}`;
-        const checked = gChecked[key] ? 'checked' : '';
-        return `<li><label><input type="checkbox" data-gkey="${key}" ${checked}><span>${label}</span></label></li>`;
-      })
-      .join('');
-
-    groundingBox.innerHTML = `
-      <div class="grounding-step-head">
-        <span class="grounding-num">${step.num}</span>
-        <strong>${step.title}</strong>
-      </div>
-      <p class="tool-desc">${step.prompt}</p>
-      <ul class="grounding-list">${itemsHtml}</ul>
-    `;
-
-    groundingBox.querySelectorAll('input[data-gkey]').forEach((input) => {
-      input.addEventListener('change', () => {
-        gChecked[input.getAttribute('data-gkey')] = input.checked;
-      });
-    });
-
-    if (groundingPrev) groundingPrev.disabled = gStep === 0;
-    if (groundingNext) {
-      groundingNext.textContent = gStep === GROUNDING_STEPS.length - 1 ? 'Finish check-in' : 'Next sense';
-    }
-  };
-
-  groundingPrev?.addEventListener('click', () => {
-    if (gStep > 0) {
-      gStep -= 1;
-      renderGrounding();
-    }
-  });
-
-  groundingNext?.addEventListener('click', () => {
-    if (gStep >= GROUNDING_STEPS.length) {
-      gStep = 0;
-      gChecked = {};
-    } else {
-      gStep += 1;
-    }
-    renderGrounding();
-  });
-
-  groundingReset?.addEventListener('click', () => {
-    gStep = 0;
-    gChecked = {};
-    renderGrounding();
-  });
-  renderGrounding();
-
-  // =========================================================
-  // 7. SEARCHABLE & BOOKMARKABLE HEALTH GUIDES LIBRARY
-  // =========================================================
-  const GUIDES = [
-    {
-      id: 'exam-stress',
-      category: 'Mental Wellness',
-      readTime: '4 min read',
-      title: 'Managing exam pressure and daily stress',
-      summary: 'Simple habits to steady your body and break overwhelming workloads into smaller steps.',
-      sections: [
-        { h: 'Notice early stress signals', p: 'Tension headaches, racing thoughts, irritability, and trouble sleeping often appear before burnout. Catching them early lets you pause before pressure builds.' },
-        { h: 'Practical ways to reset', list: ['Use 25-minute focus blocks followed by a 5-minute walk or stretch away from screens.', 'Try two rounds of Box Breathing (4-4-4-4) before opening study notes or entering an exam hall.', 'Write down the next single action instead of carrying the entire week in your head.', 'Protect basic routines: water, regular meals, and consistent wake times.'] },
-        { h: 'When to reach out', p: 'If worry or exhaustion disrupts your sleep, eating, or studies for more than two weeks, talk with a trusted friend, family member, counselor, or clinician. In Nepal, you can also call 1166 for confidential support.' },
-      ],
-    },
-    {
-      id: 'talk-someone',
-      category: 'Mental Wellness',
-      readTime: '3 min read',
-      title: 'How to start a conversation when you’re struggling',
-      summary: 'Short sentence starters for reaching out to a friend, parent, teacher, or counselor.',
-      sections: [
-        { h: 'You do not need the perfect words', p: 'Many young people carry heavy feelings alone because they worry about burdening someone else. A simple, honest opener is enough to begin.' },
-        { h: 'Openers you can borrow', list: ['"I haven’t been feeling like myself lately. Do you have ten minutes to listen?"', '"I’m feeling overwhelmed with school/family things and don’t want to handle it alone."', '"Could you help me look up a clinic or counselor to talk to?"'] },
-        { h: 'If you are worried about a friend', p: 'Listen without jumping straight to advice. Acknowledge how hard it feels, ask how you can support them today, and encourage speaking with a professional or trusted adult.' },
-      ],
-    },
-    {
-      id: 'sleep-habits',
-      category: 'Everyday Care',
-      readTime: '4 min read',
-      title: 'Building steadier sleep habits',
-      summary: 'Realistic wind-down routines that help restore energy, focus, and mood.',
-      sections: [
-        { h: 'Why sleep matters for mental health', p: 'Short or irregular sleep makes stress feel sharper and lowers concentration. Small consistency changes often help more than trying to catch up on weekends.' },
-        { h: 'Four steps to try this week', list: ['Pick a steady wake-up window within 30 minutes each day.', 'Keep bright phone scrolling out of reach for the last 20–30 minutes before bed.', 'Cut back on tea, coffee, or energy drinks in the late afternoon.', 'If you lie awake worrying for more than 20 minutes, sit up briefly and try slow breathing before lying back down.'] },
-      ],
-    },
-    {
-      id: 'heart-health',
-      category: 'Heart Health',
-      readTime: '5 min read',
-      title: 'Understanding everyday blood pressure',
-      summary: 'What the numbers mean, common risk factors, and practical prevention habits for families.',
-      sections: [
-        { h: 'The silent risk factor', p: 'High blood pressure (hypertension) rarely causes noticeable symptoms. Routine checks at a clinic or pharmacy help families catch changes early.' },
-        { h: 'Everyday habits that support your heart', list: ['Ease back on excess salt, instant noodles, and heavily processed snacks.', 'Aim for regular movement such as brisk walking for 30 minutes most days.', 'Balance meals with vegetables, lentils, whole grains, and fresh fruit.', 'Avoid tobacco and limit alcohol; manage ongoing stress with regular rest.'] },
-        { h: 'Know your readings', p: 'Normal adult blood pressure is generally below 120/80 mmHg. Always confirm readings and treatment options directly with a qualified clinician.' },
-      ],
-    },
-    {
-      id: 'nutrition-hydration',
-      category: 'Nutrition',
-      readTime: '4 min read',
-      title: 'Balanced meals and daily hydration on a student budget',
-      summary: 'Simple combinations using local staples like dal, bhat, tarkari, greens, and seasonal fruit.',
-      sections: [
-        { h: 'Start with what is already on the plate', p: 'Balanced eating does not require expensive supplements. Pairing whole grains, protein-rich lentils or eggs, colorful vegetables, and water gives steady energy through long classes.' },
-        { h: 'Practical tips', list: ['Drink clean water consistently rather than waiting until you feel dizzy or fatigued.', 'Keep simple snacks handy—roasted chickpeas, nuts, bananas, or yogurt.', 'Try filling half your plate with seasonal vegetables and leafy greens when available.', 'Watch hidden sugars in packaged drinks and sodas.'] },
-      ],
-    },
-    {
-      id: 'digital-wellbeing',
-      category: 'Everyday Care',
-      readTime: '3 min read',
-      title: 'Healthy phone habits and protecting your focus',
-      summary: 'Ways to reduce comparison fatigue, late-night scrolling, and constant notification stress.',
-      sections: [
-        { h: 'Notice how feeds leave you feeling', p: 'Constant notifications fragment attention and can amplify anxiety or comparison. Adjusting your device environment works better than relying on willpower alone.' },
-        { h: 'Quick resets you can set today', list: ['Turn off non-essential app notifications during study hours.', 'Unfollow or mute accounts that consistently trigger stress or self-doubt.', 'Charge your phone across the room overnight instead of on your pillow.', 'Schedule one offline block each day with friends, family, or outdoor movement.'] },
-      ],
-    },
-  ];
-
-  let bookmarkedIds = new Set();
-  try {
-    const parsed = JSON.parse(readStorage(STORAGE.bookmarks, '[]'));
-    if (Array.isArray(parsed)) bookmarkedIds = new Set(parsed);
-  } catch {
-    bookmarkedIds = new Set();
-  }
-
-  const saveBookmarks = () => writeStorage(STORAGE.bookmarks, JSON.stringify([...bookmarkedIds]));
-
-  const guidesGrid = document.getElementById('guides-grid');
-  const guideSearch = document.getElementById('guide-search');
-  const guideClear = document.getElementById('guide-search-clear');
-  const categoryChips = [...document.querySelectorAll('[data-guide-filter]')];
-  const dialog = document.getElementById('guide-dialog');
-  const dialogTitle = document.getElementById('dialog-title');
-  const dialogMeta = document.getElementById('dialog-meta');
-  const dialogBody = document.getElementById('dialog-body');
-  const dialogBookmark = document.getElementById('dialog-bookmark');
-  const dialogCopy = document.getElementById('dialog-copy');
-  const dialogClose = document.getElementById('dialog-close');
-
-  let activeFilter = 'All';
-  let activeGuideId = null;
-  let lastTrigger = null;
-
-  const updateSavedChipLabel = () => {
-    const savedChip = document.querySelector('[data-guide-filter="Saved"]');
-    if (savedChip) savedChip.textContent = `Saved (${bookmarkedIds.size})`;
-  };
-
-  const openGuide = (id, triggerEl) => {
-    const guide = GUIDES.find((g) => g.id === id);
-    if (!guide || !dialog) return;
-    activeGuideId = id;
-    lastTrigger = triggerEl || null;
-    if (dialogTitle) dialogTitle.textContent = guide.title;
-    if (dialogMeta) dialogMeta.textContent = `${guide.category} · ${guide.readTime}`;
-    if (dialogBody) {
-      dialogBody.innerHTML =
-        guide.sections
-          .map((sec) => {
-            const p = sec.p ? `<p>${sec.p}</p>` : '';
-            const ul = sec.list ? `<ul>${sec.list.map((li) => `<li>${li}</li>`).join('')}</ul>` : '';
-            return `<h4>${sec.h}</h4>${p}${ul}`;
-          })
-          .join('') +
-        `<div class="dialog-disclaimer"><strong>Educational note:</strong> This guide shares general wellbeing information. It is not medical advice, diagnosis, or treatment. For urgent support in Nepal, call <strong>102</strong> (Ambulance) or <strong>1166</strong> (Mental health helpline).</div>`;
-    }
-    const syncDlgBookmark = () => {
-      const saved = bookmarkedIds.has(id);
-      if (dialogBookmark) {
-        dialogBookmark.setAttribute('aria-pressed', String(saved));
-        dialogBookmark.textContent = saved ? 'Saved in browser' : 'Save guide';
-      }
+  // -------------------------------------------------------
+  // VISIT MODE EXPLORER (care.html)
+  // -------------------------------------------------------
+  const modeExplorer = document.getElementById('visit-mode-detail');
+  if (modeExplorer) {
+    const DETAILS = {
+      chat: {
+        en: { title: 'Online text chat', desc: 'Private written conversation with your verified clinician during your confirmed 30-minute Nepal-time window. Ideal on low bandwidth or when speaking out loud feels hard.', points: ['Works well on 3G/slow connections', 'Private thread scoped to your confirmed visit', 'Can lead to an in-person follow-up if needed'] },
+        ne: { title: 'अनलाइन टेक्स्ट च्याट', desc: 'नेपाल समयअनुसार ३० मिनेटको निश्चित अवधिमा प्रमाणित चिकित्सकसँग निजी लिखित संवाद। कम इन्टरनेट गति वा बोल्न असहज हुँदा उपयुक्त।', points: ['कम गतिको इन्टरनेटमा पनि सहज', 'भेटसँग जोडिएको निजी सन्देश कोठा', 'आवश्यक परे प्रत्यक्ष भेटका लागि सल्लाह'] },
+      },
+      voice: {
+        en: { title: 'Secure audio call', desc: 'Voice-only consultation powered by Agora with short-lived server-issued tokens. No camera required, giving extra privacy in shared rooms.', points: ['Lower data use than video', 'Mute & speaker controls built in', 'Opens 10 minutes before scheduled start'] },
+        ne: { title: 'सुरक्षित अडियो कल', desc: 'सर्भरद्वारा जारी अस्थायी टोकनसहितको अडियो परामर्श। क्यामेरा आवश्यक पर्दैन, साझा कोठामा पनि गोपनीयता रहन्छ।', points: ['भिडियोभन्दा कम डेटा खपत', 'म्युट र स्पिकर नियन्त्रण', 'समयभन्दा १० मिनेटअघि खुल्छ'] },
+      },
+      video: {
+        en: { title: 'HD video consultation', desc: 'Face-to-face virtual consultation with camera/mic preview before joining, live mute/video/camera-switch controls, and automatic token renewal.', points: ['Encrypted Agora RTC room per visit', 'No third party can join the visit', 'Automatic session end after 30 minutes'] },
+        ne: { title: 'HD भिडियो परामर्श', desc: 'सामेल हुनुअघि क्यामेरा र माइक परीक्षणसहित प्रत्यक्ष देखेर गरिने अनलाइन परामर्श।', points: ['प्रत्येक भेटका लागि छुट्टै सुरक्षित कोठा', 'तेस्रो व्यक्ति सामेल हुन सक्दैन', '३० मिनेटपछि स्वतः समाप्त हुन्छ'] },
+      },
+      inperson: {
+        en: { title: 'Direct in-person visit', desc: 'Request an appointment directly at a participating hospital or clinic. No online consultation or referral is required first through Connect Well Nepal.', points: ['Choose participating nearby clinics', 'Keep appointment details in Nepal time', 'Combine easily with online follow-ups'] },
+        ne: { title: 'प्रत्यक्ष क्लिनिक भेट', desc: 'सहभागी अस्पताल वा क्लिनिकमा सिधै समय अनुरोध गर्नुहोस्। पहिले अनलाइन परामर्श वा रेफरल अनिवार्य छैन।', points: ['नजिकैका सहभागी क्लिनिक छान्नुहोस्', 'नेपाल समयअनुसार स्पष्ट तालिका', 'आवश्यक परे अनलाइन फलो-अपसँग जोड्न मिल्ने'] },
+      },
     };
-    syncDlgBookmark();
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
-    }
-  };
+    let activeMode = 'chat';
+    const buttons = [...document.querySelectorAll('[data-visit-mode]')];
+    const renderMode = () => {
+      const d = DETAILS[activeMode][currentLang];
+      modeExplorer.innerHTML = `
+        <h3>${d.title}</h3>
+        <p class="tool-desc">${d.desc}</p>
+        <ul class="education-uses">${d.points.map((p) => `<li>${p}</li>`).join('')}</ul>
+      `;
+    };
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeMode = b.getAttribute('data-visit-mode');
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        renderMode();
+      });
+    });
+    onLangChangeHooks.push(renderMode);
+    renderMode();
+  }
 
-  const closeGuide = () => {
-    if (!dialog) return;
-    if (typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
-  };
+  // -------------------------------------------------------
+  // GUIDED BREATHING TIMER (resources.html)
+  // -------------------------------------------------------
+  const orb = document.getElementById('breath-orb');
+  if (orb) {
+    const PATTERNS = {
+      box: {
+        en: [['Breathe in', 'Slowly inhale through your nose.', 4, 1.44], ['Hold gently', 'Rest without straining.', 4, 1.44], ['Breathe out', 'Steady exhale through your mouth.', 4, 1], ['Pause', 'Relax your shoulders.', 4, 1]],
+        ne: [['श्वास लिनुहोस्', 'नाकबाट बिस्तारै श्वास भित्र तान्नुहोस्।', 4, 1.44], ['बिस्तारै रोक्नुहोस्', 'बल नगरी सहज रूपमा रोक्नुहोस्।', 4, 1.44], ['श्वास छोड्नुहोस्', 'मुखबाट बिस्तारै श्वास बाहिर फाल्नुहोस्।', 4, 1], ['विश्राम', 'काँधलाई हल्का छाड्नुहोस्।', 4, 1]],
+      },
+      calm: {
+        en: [['Breathe in', 'Quietly inhale through your nose.', 4, 1.44], ['Hold', 'Soften your jaw and shoulders.', 7, 1.44], ['Breathe out', 'Long, slow exhale.', 8, 1]],
+        ne: [['श्वास लिनुहोस्', 'नाकबाट शान्त रूपमा श्वास लिनुहोस्।', 4, 1.44], ['रोक्नुहोस्', 'बङ्गारा र काँधलाई खुकुलो राख्नुहोस्।', 7, 1.44], ['श्वास छोड्नुहोस्', 'लामो र बिस्तारै श्वास छोड्नुहोस्।', 8, 1]],
+      },
+      energy: {
+        en: [['Breathe in', 'Fill your chest calmly.', 4, 1.44], ['Hold', 'Lift your posture.', 2, 1.44], ['Breathe out', 'Release with steady focus.', 4, 1]],
+        ne: [['श्वास लिनुहोस्', 'छाती भरेर शान्त श्वास लिनुहोस्।', 4, 1.44], ['रोक्नुहोस्', 'ढाड सिधा राख्नुहोस्।', 2, 1.44], ['श्वास छोड्नुहोस्', 'स्थिर ध्यानसहित श्वास छोड्नुहोस्।', 4, 1]],
+      },
+    };
+    const wrap = orb.closest('.breath-orb-wrap');
+    const phaseEl = document.getElementById('breath-phase');
+    const hintEl = document.getElementById('breath-hint');
+    const cyclesEl = document.getElementById('breath-cycles');
+    const startBtn = document.getElementById('breath-start');
+    const resetBtn = document.getElementById('breath-reset');
+    const modeBtns = [...document.querySelectorAll('[data-breath-mode]')];
 
-  dialogClose?.addEventListener('click', closeGuide);
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) closeGuide();
-  });
+    let mode = 'box', running = false, idx = 0, left = 4, cycles = 0, timer = null;
+    const render = () => {
+      const p = PATTERNS[mode][currentLang][idx];
+      orb.textContent = String(running ? left : p[2]);
+      if (!prefersReduced()) orb.style.transform = running ? `scale(${p[3]})` : 'scale(1)';
+      wrap?.classList.toggle('is-running', running);
+      if (phaseEl) phaseEl.textContent = running ? p[0] : t('res.breath.ready');
+      if (hintEl) hintEl.textContent = running ? p[1] : (currentLang === 'ne' ? 'सुरु बटन थिचेर अभ्यास थाल्नुहोस्।' : 'Press start to follow the pacing circle.');
+      if (cyclesEl) cyclesEl.textContent = String(cycles);
+      if (startBtn) startBtn.textContent = running ? t('res.breath.pause') : t('res.breath.start');
+    };
+    const stop = () => { running = false; clearInterval(timer); timer = null; render(); };
+    startBtn?.addEventListener('click', () => {
+      if (running) return stop();
+      running = true;
+      render();
+      timer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          const list = PATTERNS[mode][currentLang];
+          idx = (idx + 1) % list.length;
+          if (idx === 0) cycles += 1;
+          left = list[idx][2];
+        }
+        render();
+      }, 1000);
+    });
+    resetBtn?.addEventListener('click', () => {
+      stop();
+      idx = 0; cycles = 0; left = PATTERNS[mode][currentLang][0][2];
+      render();
+    });
+    modeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        mode = b.getAttribute('data-breath-mode');
+        modeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        stop();
+        idx = 0; cycles = 0; left = PATTERNS[mode][currentLang][0][2];
+        render();
+      });
+    });
+    onLangChangeHooks.push(render);
+    render();
+  }
 
-  dialogBookmark?.addEventListener('click', () => {
-    if (!activeGuideId) return;
-    if (bookmarkedIds.has(activeGuideId)) bookmarkedIds.delete(activeGuideId);
-    else bookmarkedIds.add(activeGuideId);
-    saveBookmarks();
-    const saved = bookmarkedIds.has(activeGuideId);
-    dialogBookmark.setAttribute('aria-pressed', String(saved));
-    dialogBookmark.textContent = saved ? 'Saved in browser' : 'Save guide';
-    renderGuides();
-  });
+  // -------------------------------------------------------
+  // 5-4-3-2-1 GROUNDING CHECK-IN (resources.html)
+  // -------------------------------------------------------
+  const groundingBox = document.getElementById('grounding-box');
+  if (groundingBox) {
+    const STEPS = {
+      en: [
+        { num: '5', title: 'Things you can see', prompt: 'Notice five quiet details around you.', items: ['A color or pattern nearby', 'Light or shadow on a wall', 'An everyday object', 'Something outside or far away', 'A tiny detail you missed before'] },
+        { num: '4', title: 'Things you can feel', prompt: 'Notice four physical sensations right now.', items: ['Feet resting on the floor', 'Texture of your clothes', 'Temperature of the air', 'Hands or shoulders resting'] },
+        { num: '3', title: 'Things you can hear', prompt: 'Listen for three layers of sound.', items: ['A distant sound outside', 'A steady sound nearby', 'Your own breathing'] },
+        { num: '2', title: 'Things you can smell', prompt: 'Notice two subtle scents.', items: ['Air, food, or tea nearby', 'Soap, paper, or clothes'] },
+        { num: '1', title: 'Anchor to carry forward', prompt: 'Take one slow sip of water or gentle breath.', items: ['One steady breath'] },
+      ],
+      ne: [
+        { num: '५', title: 'देख्न सकिने पाँच कुरा', prompt: 'वरिपरिका पाँच सामान्य विवरण ध्यान दिएर हेर्नुहोस्।', items: ['नजिकैको कुनै रङ वा आकार', 'भित्तामा परेको उज्यालो वा छायाँ', 'दैनिक प्रयोगको वस्तु', 'बाहिर वा टाढाको दृश्य', 'अघि ध्यान नदिएको सानो विवरण'] },
+        { num: '४', title: 'महसुस गर्न सकिने चार कुरा', prompt: 'अहिले शरीरले अनुभव गरिरहेका चार स्पर्श।', items: ['भुइँमा टेकिएका खुट्टा', 'लुगाको बनावट', 'हावाको चिसो वा तातोपन', 'आराम गरिरहेका हात वा काँध'] },
+        { num: '३', title: 'सुन्न सकिने तीन आवाज', prompt: 'तीन तहका आवाज शान्त भएर सुन्नुहोस्।', items: ['बाहिरबाट आएको टाढाको आवाज', 'कोठाभित्रको निरन्तर आवाज', 'आफ्नै श्वासको आवाज'] },
+        { num: '२', title: 'सुँघ्न सकिने दुई गन्ध', prompt: 'वरिपरिका दुई हल्का गन्ध याद गर्नुहोस्।', items: ['चिया, खाना वा ताजा हावा', 'साबुन, कागज वा लुगाको गन्ध'] },
+        { num: '१', title: 'एउटा शान्त आधार', prompt: 'एक घुट्को पानी पिउनुहोस् वा एक गहिरो श्वास लिनुहोस्।', items: ['एक स्थिर श्वास'] },
+      ],
+    };
+    const prog = document.getElementById('grounding-progress');
+    const prev = document.getElementById('grounding-prev');
+    const next = document.getElementById('grounding-next');
+    const reset = document.getElementById('grounding-reset');
+    let step = 0, checked = {};
+    const render = () => {
+      const list = STEPS[currentLang];
+      prog.innerHTML = list.map((_, i) => `<span class="grounding-dot ${i < step ? 'is-done' : i === step ? 'is-active' : ''}"></span>`).join('');
+      if (step >= list.length) {
+        groundingBox.innerHTML = currentLang === 'ne'
+          ? `<div class="grounding-step-head"><span class="grounding-num" style="background:var(--teal-bg);color:var(--teal)">✓</span><strong>अभ्यास पूरा भयो</strong></div><p class="tool-desc">अहिले शरीर र मन कस्तो छ याद गर्नुहोस्। गाह्रो अवस्था रहिरहे ११६६ मा फोन गर्न सकिन्छ।</p>`
+          : `<div class="grounding-step-head"><span class="grounding-num" style="background:var(--teal-bg);color:var(--teal)">✓</span><strong>Check-in complete</strong></div><p class="tool-desc">Notice how your body feels right now. If distress stays heavy, call <strong>1166</strong> or talk with someone you trust.</p>`;
+        if (prev) prev.disabled = false;
+        if (next) next.textContent = t('res.ground.again');
+        return;
+      }
+      const s = list[step];
+      groundingBox.innerHTML = `
+        <div class="grounding-step-head"><span class="grounding-num">${s.num}</span><strong>${s.title}</strong></div>
+        <p class="tool-desc">${s.prompt}</p>
+        <ul class="grounding-list">${s.items.map((txt, i) => `<li><label><input type="checkbox" data-gk="${step}-${i}" ${checked[`${step}-${i}`] ? 'checked' : ''}><span>${txt}</span></label></li>`).join('')}</ul>
+      `;
+      groundingBox.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', () => { checked[inp.dataset.gk] = inp.checked; }));
+      if (prev) prev.disabled = step === 0;
+      if (next) next.textContent = step === list.length - 1 ? t('res.ground.finish') : t('res.ground.next');
+    };
+    prev?.addEventListener('click', () => { if (step > 0) { step -= 1; render(); } });
+    next?.addEventListener('click', () => { if (step >= 5) { step = 0; checked = {}; } else step += 1; render(); });
+    reset?.addEventListener('click', () => { step = 0; checked = {}; render(); });
+    onLangChangeHooks.push(render);
+    render();
+  }
 
-  dialogCopy?.addEventListener('click', async () => {
-    const guide = GUIDES.find((g) => g.id === activeGuideId);
-    if (!guide) return;
-    const text = [
-      guide.title,
-      `${guide.category} · ${guide.readTime}`,
-      '',
-      ...guide.sections.map((s) => `${s.h}\n${s.p || ''}${s.list ? s.list.map((i) => `- ${i}`).join('\n') : ''}`),
-      '',
-      'Source: Connect Well Nepal (https://www.connectwellnepal.org)',
-    ].join('\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      dialogCopy.textContent = 'Copied!';
-    } catch {
-      dialogCopy.textContent = 'Copy unavailable';
-    }
-    setTimeout(() => {
-      dialogCopy.textContent = 'Copy text';
-    }, 1800);
-  });
+  // -------------------------------------------------------
+  // PRIVATE MOOD CHECK-IN (resources.html)
+  // -------------------------------------------------------
+  const moodHistoryEl = document.getElementById('mood-history');
+  if (moodHistoryEl) {
+    const MOODS = [
+      { key: 'calm', emoji: '😌', en: 'Calm', ne: 'शान्त' },
+      { key: 'good', emoji: '🙂', en: 'Steady', ne: 'ठीक' },
+      { key: 'tired', emoji: '😮‍💨', en: 'Tired', ne: 'थकित' },
+      { key: 'stressed', emoji: '😣', en: 'Stressed', ne: 'तनाव' },
+      { key: 'low', emoji: '😔', en: 'Low', ne: 'उदास' },
+    ];
+    const row = document.getElementById('mood-row');
+    const note = document.getElementById('mood-note');
+    const saveBtn = document.getElementById('mood-save');
+    const clearBtn = document.getElementById('mood-clear');
+    let selected = 'calm';
+    let entries = readJSON(STORAGE.moods, []);
 
-  const renderGuides = () => {
-    if (!guidesGrid) return;
-    updateSavedChipLabel();
-    const q = (guideSearch?.value || '').trim().toLowerCase();
-    if (guideClear) guideClear.hidden = q.length === 0;
+    const renderMoods = () => {
+      if (row) {
+        row.innerHTML = MOODS.map((m) => `<button type="button" class="mood-btn" data-mood="${m.key}" aria-pressed="${selected === m.key}"><span class="mood-emoji">${m.emoji}</span><span>${m[currentLang]}</span></button>`).join('');
+        row.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => { selected = b.dataset.mood; renderMoods(); }));
+      }
+      if (!entries.length) {
+        moodHistoryEl.innerHTML = `<p class="tool-desc">${t('res.mood.empty')}</p>`;
+        return;
+      }
+      moodHistoryEl.innerHTML = entries.slice(0, 6).map((item) => {
+        const m = MOODS.find((x) => x.key === item.mood) || MOODS[0];
+        return `<div class="mood-item"><span>${m.emoji} <strong>${m[currentLang]}</strong>${item.note ? ` — ${item.note.replace(/[<>]/g, '')}` : ''}</span><small>${item.date}</small></div>`;
+      }).join('');
+    };
+    saveBtn?.addEventListener('click', () => {
+      const dateStr = new Date().toLocaleDateString(currentLang === 'ne' ? 'ne-NP' : 'en-US', { month: 'short', day: 'numeric' });
+      entries.unshift({ mood: selected, note: (note?.value || '').trim().slice(0, 120), date: dateStr });
+      entries = entries.slice(0, 20);
+      writeStr(STORAGE.moods, JSON.stringify(entries));
+      if (note) note.value = '';
+      renderMoods();
+    });
+    clearBtn?.addEventListener('click', () => {
+      entries = [];
+      writeStr(STORAGE.moods, '[]');
+      renderMoods();
+    });
+    onLangChangeHooks.push(renderMoods);
+    renderMoods();
+  }
 
-    const filtered = GUIDES.filter((g) => {
-      const matchCat =
-        activeFilter === 'All' ||
-        (activeFilter === 'Saved' && bookmarkedIds.has(g.id)) ||
-        g.category === activeFilter;
-      const hay = `${g.title} ${g.summary} ${g.category} ${g.sections.map((s) => `${s.h} ${s.p || ''} ${(s.list || []).join(' ')}`).join(' ')}`.toLowerCase();
-      return matchCat && (!q || hay.includes(q));
+  // -------------------------------------------------------
+  // FOCUS & STUDY RESET TIMER (resources.html)
+  // -------------------------------------------------------
+  const pomoDisplay = document.getElementById('pomo-display');
+  if (pomoDisplay) {
+    const pomoLabel = document.getElementById('pomo-label');
+    const pomoStart = document.getElementById('pomo-start');
+    const pomoReset = document.getElementById('pomo-reset');
+    const pomoBtns = [...document.querySelectorAll('[data-pomo-mode]')];
+    let mode = 'focus', secs = 25 * 60, running = false, timer = null;
+    const render = () => {
+      const m = Math.floor(secs / 60), s = secs % 60;
+      pomoDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (pomoLabel) pomoLabel.textContent = mode === 'focus' ? t('res.study.focus') : t('res.study.break');
+      if (pomoStart) pomoStart.textContent = running ? t('res.study.pause') : t('res.study.start');
+    };
+    const stop = () => { running = false; clearInterval(timer); timer = null; render(); };
+    pomoStart?.addEventListener('click', () => {
+      if (running) return stop();
+      running = true;
+      render();
+      timer = setInterval(() => {
+        secs -= 1;
+        if (secs <= 0) {
+          mode = mode === 'focus' ? 'break' : 'focus';
+          secs = (mode === 'focus' ? 25 : 5) * 60;
+          stop();
+          return;
+        }
+        render();
+      }, 1000);
+    });
+    pomoReset?.addEventListener('click', () => { stop(); secs = (mode === 'focus' ? 25 : 5) * 60; render(); });
+    pomoBtns.forEach((b) => b.addEventListener('click', () => {
+      mode = b.dataset.pomoMode;
+      pomoBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      stop();
+      secs = (mode === 'focus' ? 25 : 5) * 60;
+      render();
+    }));
+    onLangChangeHooks.push(render);
+    render();
+  }
+
+  // -------------------------------------------------------
+  // PARTNERSHIP CHECKLIST (partnerships.html)
+  // -------------------------------------------------------
+  const partnerChecklist = document.getElementById('partner-checklist');
+  if (partnerChecklist) {
+    const saved = new Set(readJSON(STORAGE.partnerCheck, []));
+    const countEl = document.getElementById('partner-check-count');
+    const boxes = [...partnerChecklist.querySelectorAll('input[type="checkbox"]')];
+    const update = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      if (countEl) countEl.textContent = currentLang === 'ne' ? `${done} / ${boxes.length} तयार` : `${done} of ${boxes.length} ready`;
+    };
+    boxes.forEach((b) => {
+      b.checked = saved.has(b.value);
+      b.addEventListener('change', () => {
+        const list = boxes.filter((x) => x.checked).map((x) => x.value);
+        writeStr(STORAGE.partnerCheck, JSON.stringify(list));
+        update();
+      });
+    });
+    onLangChangeHooks.push(update);
+    update();
+  }
+
+  // -------------------------------------------------------
+  // BILINGUAL HEALTH GUIDES LIBRARY + MODAL (resources.html)
+  // -------------------------------------------------------
+  const guidesGrid = document.getElementById('guides-grid');
+  if (guidesGrid) {
+    const search = document.getElementById('guide-search');
+    const clear = document.getElementById('guide-search-clear');
+    const chips = [...document.querySelectorAll('[data-guide-filter]')];
+    const dialog = document.getElementById('guide-dialog');
+    const dTitle = document.getElementById('dialog-title');
+    const dMeta = document.getElementById('dialog-meta');
+    const dBody = document.getElementById('dialog-body');
+    const dSave = document.getElementById('dialog-bookmark');
+    const dCopy = document.getElementById('dialog-copy');
+    const dClose = document.getElementById('dialog-close');
+
+    let filter = 'All', activeId = null, lastBtn = null;
+    const bookmarks = new Set(readJSON(STORAGE.bookmarks, []));
+    const catLabel = (cat) => ({
+      'Mental Wellness': t('res.filter.mental'),
+      'Everyday Care': t('res.filter.everyday'),
+      'Heart Health': t('res.filter.heart'),
+      Nutrition: t('res.filter.nutrition'),
+    }[cat] || cat);
+
+    const openGuide = (id, btn) => {
+      const g = GUIDES.find((x) => x.id === id);
+      if (!g || !dialog) return;
+      activeId = id; lastBtn = btn;
+      dTitle.textContent = g.title[currentLang];
+      dMeta.textContent = `${catLabel(g.categoryKey)} · ${g.readTime[currentLang]}`;
+      dBody.innerHTML = g.sections[currentLang].map((s) => `<h4>${s.h}</h4>${s.p ? `<p>${s.p}</p>` : ''}${s.list ? `<ul>${s.list.map((li) => `<li>${li}</li>`).join('')}</ul>` : ''}`).join('')
+        + `<div class="dialog-disclaimer">${currentLang === 'ne' ? 'शैक्षिक जानकारी मात्र। आपतकालीन सहयोगका लागि १०२ वा ११६६ मा फोन गर्नुहोस्।' : 'Educational wellbeing information only — not a diagnosis. For urgent help in Nepal, call <strong>102</strong> or <strong>1166</strong>.'}</div>`;
+      const syncSave = () => {
+        const isSaved = bookmarks.has(id);
+        dSave.setAttribute('aria-pressed', String(isSaved));
+        dSave.textContent = isSaved ? t('res.saved') : t('res.save');
+      };
+      syncSave();
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+    };
+    const closeGuide = () => {
+      if (!dialog) return;
+      if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+      lastBtn?.focus();
+    };
+    dClose?.addEventListener('click', closeGuide);
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) closeGuide(); });
+    dSave?.addEventListener('click', () => {
+      if (!activeId) return;
+      if (bookmarks.has(activeId)) bookmarks.delete(activeId); else bookmarks.add(activeId);
+      writeStr(STORAGE.bookmarks, JSON.stringify([...bookmarks]));
+      dSave.setAttribute('aria-pressed', String(bookmarks.has(activeId)));
+      dSave.textContent = bookmarks.has(activeId) ? t('res.saved') : t('res.save');
+      render();
+    });
+    dCopy?.addEventListener('click', async () => {
+      const g = GUIDES.find((x) => x.id === activeId);
+      if (!g) return;
+      const txt = [g.title[currentLang], '', ...g.sections[currentLang].map((s) => `${s.h}\n${s.p || ''}${s.list ? s.list.map((i) => `- ${i}`).join('\n') : ''}`)].join('\n');
+      try { await navigator.clipboard.writeText(txt); dCopy.textContent = t('res.copied'); } catch {}
+      setTimeout(() => { dCopy.textContent = t('res.copy'); }, 1800);
     });
 
-    if (!filtered.length) {
-      guidesGrid.innerHTML = `<div class="empty-state">${
-        activeFilter === 'Saved'
-          ? 'No saved guides yet. Click the bookmark button on any guide to keep it handy in this browser.'
-          : 'No guides matched your search. Try another keyword or clear filters.'
-      }</div>`;
-      return;
-    }
-
-    guidesGrid.innerHTML = filtered
-      .map((g) => {
-        const saved = bookmarkedIds.has(g.id);
+    const render = () => {
+      const savedChip = document.querySelector('[data-guide-filter="Saved"]');
+      if (savedChip) savedChip.textContent = `${currentLang === 'ne' ? 'सेभ गरिएका' : 'Saved'} (${bookmarks.size})`;
+      const q = (search?.value || '').trim().toLowerCase();
+      if (clear) clear.hidden = !q;
+      const list = GUIDES.filter((g) => {
+        const okCat = filter === 'All' || (filter === 'Saved' && bookmarks.has(g.id)) || g.categoryKey === filter;
+        const hay = `${g.title.en} ${g.title.ne} ${g.summary.en} ${g.summary.ne} ${g.categoryKey}`.toLowerCase();
+        return okCat && (!q || hay.includes(q));
+      });
+      if (!list.length) {
+        guidesGrid.innerHTML = `<div class="empty-state">${currentLang === 'ne' ? 'कुनै मार्गदर्शिका भेटिएन।' : 'No matching guides found. Try clearing your filter.'}</div>`;
+        return;
+      }
+      guidesGrid.innerHTML = list.map((g) => {
+        const saved = bookmarks.has(g.id);
         return `
           <article class="guide-card">
-            <div class="guide-meta">
-              <span class="guide-cat">${g.category}</span>
-              <span>${g.readTime}</span>
-            </div>
-            <h4>${g.title}</h4>
-            <p>${g.summary}</p>
+            <div class="guide-meta"><span class="guide-cat">${catLabel(g.categoryKey)}</span><span>${g.readTime[currentLang]}</span></div>
+            <h4>${g.title[currentLang]}</h4>
+            <p>${g.summary[currentLang]}</p>
             <div class="guide-foot">
-              <button type="button" class="guide-read-btn" data-open-guide="${g.id}">
-                Read guide
-                <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-              </button>
-              <button type="button" class="bookmark-btn" data-bookmark="${g.id}" aria-pressed="${saved}" aria-label="${saved ? 'Remove bookmark' : 'Save guide'}: ${g.title}">
-                <svg class="cwn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z" ${saved ? 'fill="currentColor"' : ''}/></svg>
-              </button>
+              <button type="button" class="guide-read-btn" data-open-guide="${g.id}">${t('res.read')} <svg class="cwn-icon" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+              <button type="button" class="bookmark-btn" data-bm="${g.id}" aria-pressed="${saved}" aria-label="${t('res.save')}"><svg class="cwn-icon" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4Z" ${saved ? 'fill="currentColor"' : ''}/></svg></button>
             </div>
-          </article>
-        `;
-      })
-      .join('');
+          </article>`;
+      }).join('');
+      guidesGrid.querySelectorAll('[data-open-guide]').forEach((b) => b.addEventListener('click', () => openGuide(b.dataset.openGuide, b)));
+      guidesGrid.querySelectorAll('[data-bm]').forEach((b) => b.addEventListener('click', () => {
+        if (bookmarks.has(b.dataset.bm)) bookmarks.delete(b.dataset.bm); else bookmarks.add(b.dataset.bm);
+        writeStr(STORAGE.bookmarks, JSON.stringify([...bookmarks]));
+        render();
+      }));
+    };
+    search?.addEventListener('input', render);
+    clear?.addEventListener('click', () => { search.value = ''; search.focus(); render(); });
+    chips.forEach((c) => c.addEventListener('click', () => {
+      filter = c.dataset.guideFilter;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      render();
+    }));
+    onLangChangeHooks.push(render);
+    render();
+  }
 
-    guidesGrid.querySelectorAll('[data-open-guide]').forEach((btn) => {
-      btn.addEventListener('click', () => openGuide(btn.getAttribute('data-open-guide'), btn));
-    });
-
-    guidesGrid.querySelectorAll('[data-bookmark]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-bookmark');
-        if (bookmarkedIds.has(id)) bookmarkedIds.delete(id);
-        else bookmarkedIds.add(id);
-        saveBookmarks();
-        renderGuides();
-      });
-    });
-  };
-
-  guideSearch?.addEventListener('input', renderGuides);
-  guideClear?.addEventListener('click', () => {
-    if (guideSearch) guideSearch.value = '';
-    guideSearch?.focus();
-    renderGuides();
-  });
-
-  categoryChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activeFilter = chip.getAttribute('data-guide-filter') || 'All';
-      categoryChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      renderGuides();
-    });
-  });
-
-  renderGuides();
-
-  // =========================================================
-  // 8. CONNECTWELL SATHI INTERACTIVE NAVIGATION PREVIEW
-  // =========================================================
+  // -------------------------------------------------------
+  // CONNECTWELL SATHI LIVE AI + SAFETY FALLBACK (sathi.html)
+  // -------------------------------------------------------
   const sathiLog = document.getElementById('sathi-log');
-  const sathiForm = document.getElementById('sathi-form');
-  const sathiInput = document.getElementById('sathi-input');
-  const sathiChips = [...document.querySelectorAll('[data-sathi-q]')];
+  if (sathiLog) {
+    const form = document.getElementById('sathi-form');
+    const input = document.getElementById('sathi-input');
+    const resetBtn = document.getElementById('sathi-reset');
+    const badge = document.getElementById('sathi-mode-badge');
+    const chips = [...document.querySelectorAll('[data-sathi-q]')];
+    let history = [];
 
-  const getSathiReply = (text) => {
-    const q = text.toLowerCase();
-    if (/suicide|kill myself|self.?harm|hurt myself|crisis|emergency|ambulance|urgent|chest pain|can't breathe/.test(q)) {
-      return 'If you or someone else needs urgent help right now, please call <strong>1166</strong> (Suicide prevention helpline, Mental Hospital Lagankhel), <strong>102</strong> (Ambulance), <strong>100</strong> (Police), or <strong>101</strong> (Fire). Don’t wait for an online reply. <a href="#emergency">See all emergency numbers</a>.';
-    }
-    if (/breath|calm|anxi|stress|panic|ground|relax|exam/.test(q)) {
-      return 'You can try the guided <a href="#library">Breathing Timer or 5-4-3-2-1 Grounding tool</a> right now with no account needed. We also have a short guide on managing exam pressure and daily stress.';
-    }
-    if (/school|college|partner|hospital|clinic|university|k-12|k12/.test(q)) {
-      return 'Schools, colleges, hospitals, and clinics can reach out about planning a local student care partnership in <a href="#partnerships">Partnerships</a> or send organization details via the <a href="#connect">Connect with us form</a>.';
-    }
-    if (/book|appointment|account|sign ?up|login|doctor|visit|chat/.test(q)) {
-      return 'Public accounts and booking aren’t open yet—access is currently by invitation. When open, you’ll be able to request an online chat or an in-person clinic visit directly. <a href="#account-availability">Check account status</a> or <a href="#connect">request access</a>.';
-    }
-    if (/sleep|food|nutrition|heart|blood|guide|article|resource|read/.test(q)) {
-      return 'Browse all 6 practical guides (Mental Wellness, Sleep, Heart Health, Nutrition, Digital Wellbeing) in the <a href="#health-guides">Health Guides section</a>. You can search, filter, and save guides directly in your browser.';
-    }
-    if (/contact|email|hello|hi|help/.test(q)) {
-      return 'Happy to help you navigate! You can email us at <a href="mailto:connectwellnepal@gmail.com">connectwellnepal@gmail.com</a> or use the <a href="#connect">inquiry form</a>. Please don’t include health or student records.';
-    }
-    return 'I’m a simple navigation preview (not a clinician). Try asking about <strong>breathing exercises</strong>, <strong>health guides</strong>, <strong>school partnerships</strong>, <strong>booking status</strong>, or <strong>emergency numbers</strong>.';
-  };
-
-  const appendSathi = (html, role) => {
-    if (!sathiLog) return;
-    const div = document.createElement('div');
-    div.className = `sathi-msg ${role}`;
-    if (role === 'user') div.textContent = html;
-    else div.innerHTML = html;
-    sathiLog.appendChild(div);
-    sathiLog.scrollTop = sathiLog.scrollHeight;
-  };
-
-  const handleSathiQuery = (q) => {
-    const clean = q.trim();
-    if (!clean) return;
-    appendSathi(clean, 'user');
-    appendSathi(getSathiReply(clean), 'bot');
-    if (sathiInput) sathiInput.value = '';
-  };
-
-  sathiForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    handleSathiQuery(sathiInput?.value || '');
-  });
-
-  sathiChips.forEach((chip) => {
-    chip.addEventListener('click', () => handleSathiQuery(chip.getAttribute('data-sathi-q') || ''));
-  });
-
-  // =========================================================
-  // 9. FULLY FUNCTIONAL "CONNECT WITH US" INQUIRY FORM
-  // =========================================================
-  const connectForm = document.getElementById('connect-form');
-  const feedback = document.getElementById('connect-feedback');
-  const preview = document.getElementById('inquiry-preview');
-  const previewText = document.getElementById('inquiry-preview-text');
-  const copyInquiryBtn = document.getElementById('copy-inquiry-btn');
-  const mailtoInquiryLink = document.getElementById('mailto-inquiry-link');
-  const submitBtn = document.getElementById('connect-submit');
-  const endpoint = (document.querySelector('meta[name="cwn-contact-endpoint"]')?.content || '').trim();
-
-  const setFeedback = (state, message) => {
-    if (!feedback) return;
-    feedback.hidden = !message;
-    feedback.dataset.state = state;
-    feedback.textContent = message;
-  };
-
-  const buildInquiryText = (data) =>
-    [
-      `Name: ${data.first} ${data.last}`,
-      `Email: ${data.email}`,
-      `Role: ${data.role}`,
-      data.organization ? `Organization: ${data.organization}` : null,
-      data.message ? `\nMessage:\n${data.message}` : null,
-      '\n(Sent via Connect Well Nepal website inquiry form — please do not include medical or student records.)',
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-  let lastSummary = '';
-
-  connectForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const formData = new FormData(connectForm);
-    const payload = {
-      first: String(formData.get('first') || '').trim(),
-      last: String(formData.get('last') || '').trim(),
-      email: String(formData.get('email') || '').trim(),
-      role: String(formData.get('role') || '').trim(),
-      organization: String(formData.get('organization') || '').trim(),
-      message: String(formData.get('message') || '').trim(),
+    const append = (text, role, urgent = false) => {
+      const div = document.createElement('div');
+      div.className = `sathi-msg ${role}${urgent ? ' urgent' : ''}`;
+      div.textContent = text;
+      sathiLog.appendChild(div);
+      sathiLog.scrollTop = sathiLog.scrollHeight;
+      return div;
     };
 
-    if (!payload.first || !payload.last || !payload.email || !payload.role) {
-      setFeedback('error', 'Please fill in your name, email address, and what best describes you.');
-      return;
-    }
+    const setWelcome = () => {
+      sathiLog.innerHTML = '';
+      history = [];
+      append(
+        currentLang === 'ne'
+          ? 'नमस्ते! म कनेक्टवेल साथी हुँ। मलाई तनाव व्यवस्थापन अभ्यास, विद्यालय साझेदारी, सेवा प्रक्रिया वा आपतकालीन नम्बरहरू (१०२/११६६) बारे सोध्नुहोस्।'
+          : 'Namaste! I’m ConnectWell Sathi. Ask me anything about stress-relief tools, school partnerships, care options, or Nepal emergency numbers (102/1166).',
+        'bot'
+      );
+      if (badge) badge.textContent = API_BASE ? (currentLang === 'ne' ? 'लाइभ AI जडित' : 'Live AI connected') : (currentLang === 'ne' ? 'स्थानीय प्रिव्यू' : 'Preview mode');
+    };
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-      setFeedback('error', 'Please enter a valid email address.');
-      return;
-    }
-
-    const subject = `Connect Well Nepal inquiry: ${payload.role}`;
-    const bodyText = buildInquiryText(payload);
-    lastSummary = bodyText;
-
-    // If an online endpoint is configured via <meta name="cwn-contact-endpoint">, POST to it.
-    if (endpoint) {
-      try {
-        if (submitBtn) submitBtn.disabled = true;
-        setFeedback('success', 'Sending your inquiry…');
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error('Request failed');
-        setFeedback('success', 'Thank you! Your inquiry has been received. We will reply to your email soon.');
-        connectForm.reset();
-        if (preview) preview.hidden = true;
-      } catch {
-        const mailto = `mailto:connectwellnepal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-        if (mailtoInquiryLink) mailtoInquiryLink.href = mailto;
-        if (previewText) previewText.textContent = bodyText;
-        if (preview) preview.hidden = false;
-        setFeedback('error', 'We couldn’t reach the submission service. You can still send or copy your draft below.');
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
+    const localFallback = (msg) => {
+      const q = msg.toLowerCase();
+      const ne = currentLang === 'ne' || /[\u0900-\u097F]/.test(msg);
+      if (/suicide|self.?harm|hurt myself|kill myself|emergency|ambulance|आत्महत्या|आपतकालीन|एम्बुलेन्स/.test(q)) {
+        return {
+          urgent: true,
+          reply: ne
+            ? 'यदि तुरुन्त सहयोग चाहिएको छ भने कृपया अनलाइन जवाफ नकुर्नुहोस्:\n• ११६६ (मानसिक स्वास्थ्य तथा आत्महत्या रोकथाम हेल्पलाइन)\n• १०२ (एम्बुलेन्स)\n• १०० (नेपाल प्रहरी)\n• १०१ (दमकल)'
+            : 'For urgent help in Nepal, do not wait for an online reply. Call immediately:\n• 1166 — Suicide prevention helpline (Lagankhel)\n• 102 — Ambulance\n• 100 — Police\n• 101 — Fire brigade',
+        };
       }
-      return;
+      if (/stress|exam|breath|calm|ground|sleep|तनाव|श्वास|परीक्षा|निद्रा/.test(q)) {
+        return {
+          urgent: false,
+          reply: ne
+            ? 'तपाईं "स्रोत र अभ्यास" पृष्ठमा गएर श्वासप्रश्वास टाइमर (Box र 4-7-8), ५-४-३-२-१ ग्राउन्डिङ, निजी मुड लग र २५/५ अध्ययन टाइमर अहिले नै प्रयोग गर्न सक्नुहुन्छ।'
+            : 'Open our Resources page (resources.html) for the guided breathing timer (Box & 4-7-8), 5-4-3-2-1 grounding check-in, private mood log, 25/5 focus timer, and 6 bilingual health guides.',
+        };
+      }
+      if (/school|college|partner|hospital|clinic|विद्यालय|कलेज|साझेदारी/.test(q)) {
+        return {
+          urgent: false,
+          reply: ne
+            ? 'विद्यालय, कलेज र अस्पताल साझेदारीका लागि partnerships.html मा तयारी सूची हेर्नुहोस् र contact.html बाट संस्थाको विवरण पठाउनुहोस्।'
+            : 'Visit partnerships.html for our K–12, college, and clinic readiness checklist, then share organization details on contact.html (no student or medical records).',
+        };
+      }
+      return {
+        urgent: false,
+        reply: ne
+          ? 'म नेपाली र अङ्ग्रेजीमा सहयोग गर्न सक्छु। लाइभ AI सर्भर जडान भएपछि सबै प्रकारका खुला प्रश्नहरूको उत्तर अझ विस्तृत रूपमा दिन सकिनेछ। अहिले अभ्यास उपकरण, साझेदारी, सेवा प्रक्रिया वा आपतकालीन नम्बरबारे सोध्नुहोस्।'
+          : 'Once the Cloud Run backend (cwn-api) is connected, I can answer open-ended questions with live AI. Right now ask about breathing tools, health guides, partnerships, care flow, or Nepal emergency numbers.',
+      };
+    };
+
+    const ask = async (raw) => {
+      const msg = raw.trim();
+      if (!msg) return;
+      append(msg, 'user');
+      if (input) input.value = '';
+      const pending = append(currentLang === 'ne' ? 'जवाफ तयार हुँदैछ…' : 'Thinking…', 'bot');
+
+      try {
+        if (API_BASE) {
+          const res = await fetch(`${API_BASE}/api/sathi`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg, history: history.slice(-6), lang: currentLang }),
+          });
+          if (!res.ok) throw new Error('API error');
+          const data = await res.json();
+          pending.textContent = data.reply;
+          if (data.urgent) pending.classList.add('urgent');
+          if (badge) badge.textContent = data.mode === 'ai' ? (currentLang === 'ne' ? 'लाइभ AI' : 'Live AI') : (data.mode === 'safety' ? (currentLang === 'ne' ? 'आपतकालीन सहायता' : 'Safety alert') : (currentLang === 'ne' ? 'मार्गदर्शक मोड' : 'Guide mode'));
+          history.push({ role: 'user', text: msg }, { role: 'model', text: data.reply });
+          return;
+        }
+      } catch {}
+
+      const fb = localFallback(msg);
+      pending.textContent = fb.reply;
+      if (fb.urgent) pending.classList.add('urgent');
+      history.push({ role: 'user', text: msg }, { role: 'model', text: fb.reply });
+    };
+
+    form?.addEventListener('submit', (e) => { e.preventDefault(); ask(input?.value || ''); });
+    chips.forEach((c) => c.addEventListener('click', () => ask(c.textContent || '')));
+    resetBtn?.addEventListener('click', setWelcome);
+    onLangChangeHooks.push(setWelcome);
+    setWelcome();
+  }
+
+  // -------------------------------------------------------
+  // CONTACT FORM (contact.html) -> Cloud Run Firestore API + fallback
+  // -------------------------------------------------------
+  const connectForm = document.getElementById('connect-form');
+  if (connectForm) {
+    const roleSelect = document.getElementById('connect-role');
+    const roleParam = new URLSearchParams(location.search).get('role');
+    if (roleSelect && roleParam) {
+      const map = {
+        school: 'School or college representative',
+        hospital: 'Hospital or clinic representative',
+        clinician: 'Clinician or care provider',
+        student: 'Student or patient',
+      };
+      if (map[roleParam]) roleSelect.value = map[roleParam];
     }
 
-    // No server endpoint configured on static GitHub Pages — prepare a real email draft & copy option.
-    const mailto = `mailto:connectwellnepal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-    if (mailtoInquiryLink) mailtoInquiryLink.href = mailto;
-    if (previewText) previewText.textContent = bodyText;
-    if (preview) preview.hidden = false;
-    setFeedback(
-      'success',
-      'Your inquiry draft is ready below. Click “Open in email app” to send it to connectwellnepal@gmail.com, or copy the text.'
-    );
-  });
+    const fb = document.getElementById('connect-feedback');
+    const preview = document.getElementById('inquiry-preview');
+    const previewText = document.getElementById('inquiry-preview-text');
+    const mailtoLink = document.getElementById('mailto-inquiry-link');
+    const copyBtn = document.getElementById('copy-inquiry-btn');
+    const submitBtn = document.getElementById('connect-submit');
+    let lastBody = '';
 
-  copyInquiryBtn?.addEventListener('click', async () => {
-    if (!lastSummary) return;
-    try {
-      await navigator.clipboard.writeText(lastSummary);
-      copyInquiryBtn.textContent = 'Copied!';
-    } catch {
-      copyInquiryBtn.textContent = 'Select & copy above';
-    }
-    setTimeout(() => {
-      copyInquiryBtn.textContent = 'Copy inquiry';
-    }, 2000);
-  });
+    const showFeedback = (state, text) => {
+      if (!fb) return;
+      fb.hidden = !text;
+      fb.dataset.state = state;
+      fb.textContent = text;
+    };
+
+    connectForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(connectForm);
+      const payload = {
+        first: String(fd.get('first') || '').trim(),
+        last: String(fd.get('last') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        role: String(fd.get('role') || '').trim(),
+        organization: String(fd.get('organization') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+        lang: currentLang,
+      };
+      if (!payload.first || !payload.last || !payload.email || !payload.role) {
+        return showFeedback('error', currentLang === 'ne' ? 'कृपया नाम, इमेल र परिचय अनिवार्य भर्नुहोस्।' : 'Please enter your first name, last name, email, and role.');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        return showFeedback('error', currentLang === 'ne' ? 'कृपया मान्य इमेल ठेगाना लेख्नुहोस्।' : 'Please enter a valid email address.');
+      }
+
+      const subject = `Connect Well Nepal inquiry: ${payload.role}`;
+      const bodyText = [
+        `Name: ${payload.first} ${payload.last}`,
+        `Email: ${payload.email}`,
+        `Role: ${payload.role}`,
+        payload.organization ? `Organization: ${payload.organization}` : null,
+        payload.message ? `\nMessage:\n${payload.message}` : null,
+      ].filter(Boolean).join('\n');
+      lastBody = bodyText;
+
+      if (API_BASE) {
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          showFeedback('success', currentLang === 'ne' ? 'पठाइँदैछ…' : 'Sending your inquiry…');
+          const res = await fetch(`${API_BASE}/api/inquiries`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('Failed');
+          const out = await res.json();
+          connectForm.reset();
+          if (preview) preview.hidden = true;
+          showFeedback(
+            'success',
+            currentLang === 'ne'
+              ? `धन्यवाद! तपाईंको सन्देश सुरक्षित रूपमा प्राप्त भयो (सन्दर्भ: ${out.id}).`
+              : `Thank you! Your inquiry has been saved (ref: ${out.id}). We will follow up by email.`
+          );
+          return;
+        } catch {
+          showFeedback('error', currentLang === 'ne' ? 'सर्भरमा पठाउन सकिएन। तलबाट इमेल वा कपी प्रयोग गर्नुहोस्।' : 'Could not reach the server right now. You can still send or copy your draft below.');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        showFeedback(
+          'success',
+          currentLang === 'ne'
+            ? 'तपाईंको सन्देश तयार छ। तल “इमेल एपमा खोल्नुहोस्” वा “पाठ कपी गर्नुहोस्” प्रयोग गर्नुहोस्।'
+            : 'Your inquiry draft is ready below. Click “Open in email app” or copy the text to send to connectwellnepal@gmail.com.'
+        );
+      }
+
+      if (mailtoLink) mailtoLink.href = `mailto:connectwellnepal@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      if (previewText) previewText.textContent = bodyText;
+      if (preview) preview.hidden = false;
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!lastBody) return;
+      try { await navigator.clipboard.writeText(lastBody); copyBtn.textContent = t('res.copied'); } catch {}
+      setTimeout(() => { copyBtn.textContent = t('con.copy'); }, 1800);
+    });
+  }
+
+  // Initial translation pass
+  applyLang(currentLang);
 })();
