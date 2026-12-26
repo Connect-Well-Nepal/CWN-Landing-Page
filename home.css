@@ -541,3 +541,11 @@ dialog.guide-dialog::backdrop { background: rgba(10, 20, 40, 0.62); backdrop-fil
 .status-reviewed { background: var(--teal-bg); color: var(--teal); }
 .status-archived { background: var(--bg-subtle); color: var(--muted); border: 1px solid var(--line); }
 
+
+/* Invite-only staging entry, shared Flutter authentication. */
+.pilot-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.pilot-entry .button { max-width: 100%; text-align: center; white-space: normal; }
+.pilot-entry span { color: var(--muted); font-size: 13px; }
+/* The header must fit both contact and login without clipping. */
+@media (min-width: 961px) and (max-width: 1180px) { .site-header .primary-nav { gap: 8px; } .site-header .primary-nav a { font-size: 13px; } .header-inner { gap: 8px; } .header-controls { gap: 5px; } .account-nav .button.sm { padding-inline: 9px; } }
+@media (max-width: 960px) { .site-header .mobile-menu-panel .primary-nav, .site-header .mobile-menu-panel .account-nav { display: grid; } }

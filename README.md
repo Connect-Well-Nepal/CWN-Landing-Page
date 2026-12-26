@@ -36,3 +36,7 @@ Open `http://localhost:8000` in your browser.
 ## License
 
 © 2026 Connect Well Nepal. All rights reserved.
+
+## Private integrated landing preview (pilot/flutter-entry)
+
+This branch is for Firebase staging only, mounted at `/welcome/` beside the real Flutter app at `/`. All desktop/mobile account links navigate directly to the same-origin Flutter entry; there is no separate browser Firebase project, login script or fake member dashboard. The invitation system in the app decides eligibility and roles. Do not publish this branch to the public custom domain until the production app route, provider approval and data safeguards are ready.
